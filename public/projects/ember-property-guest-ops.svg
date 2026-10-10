@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Property management and guest experience simulation preview</title>
+  <desc id="desc">A fictional guest-operations workspace organizing pre-booking questions, active-stay requests, research, and urgent escalation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#16251f"/>
+      <stop offset="1" stop-color="#34473c"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b9d6ad"/>
+      <stop offset="1" stop-color="#f0d4ad"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#07100b" flood-opacity=".36"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <circle cx="1100" cy="95" r="180" fill="#c2d4a5" opacity=".1"/>
+  <circle cx="66" cy="680" r="220" fill="#e8b991" opacity=".08"/>
+  <text x="78" y="94" fill="#d7edc8" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4">EMBER ACADEMY · REMOTE READY</text>
+  <text x="78" y="155" fill="#fff8ec" font-family="Georgia, serif" font-size="42">Guest care with a clear next step.</text>
+  <text x="80" y="193" fill="#c6d1c3" font-family="Arial, sans-serif" font-size="17">50-scenario practice simulation · research, respond, route</text>
+
+  <g filter="url(#shadow)">
+    <rect x="76" y="235" width="1048" height="445" rx="22" fill="#fbfaf6"/>
+    <path d="M98 235h1004a22 22 0 0 1 22 22v42H76v-42a22 22 0 0 1 22-22Z" fill="#efece3"/>
+    <circle cx="106" cy="274" r="6" fill="#ee8e77"/>
+    <circle cx="128" cy="274" r="6" fill="#efbd67"/>
+    <circle cx="150" cy="274" r="6" fill="#8eb889"/>
+    <text x="190" y="280" fill="#66725f" font-family="Arial, sans-serif" font-size="13" font-weight="700">GUEST OPERATIONS · TRAINING VIEW</text>
+    <rect x="96" y="319" width="220" height="334" rx="13" fill="#f0f1e9"/>
+    <text x="119" y="354" fill="#828a78" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">MESSAGE STAGES</text>
+    <rect x="112" y="373" width="188" height="53" rx="10" fill="#e2edde"/>
+    <circle cx="134" cy="399" r="6" fill="#6ca06e"/>
+    <text x="153" y="404" fill="#385941" font-family="Arial, sans-serif" font-size="13" font-weight="700">Pre-booking</text>
+    <circle cx="134" cy="458" r="6" fill="#89a5c3"/>
+    <text x="153" y="463" fill="#4e6174" font-family="Arial, sans-serif" font-size="13" font-weight="700">Upcoming stay</text>
+    <circle cx="134" cy="517" r="6" fill="#dfab61"/>
+    <text x="153" y="522" fill="#756044" font-family="Arial, sans-serif" font-size="13" font-weight="700">Current guest</text>
+    <circle cx="134" cy="576" r="6" fill="#d97868"/>
+    <text x="153" y="581" fill="#814d46" font-family="Arial, sans-serif" font-size="13" font-weight="700">Urgent escalation</text>
+    <text x="354" y="353" fill="#848777" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">TRIAGE BEFORE REPLYING</text>
+    <rect x="354" y="371" width="730" height="69" rx="12" fill="#fff" stroke="#e6e4db"/>
+    <rect x="373" y="390" width="9" height="30" rx="4" fill="#76a77b"/>
+    <text x="402" y="400" fill="#374c3b" font-family="Arial, sans-serif" font-size="14" font-weight="700">Answer from verified listing details</text>
+    <text x="402" y="421" fill="#7e8779" font-family="Arial, sans-serif" font-size="12">Amenities · arrival options · neighborhood research</text>
+    <rect x="354" y="450" width="730" height="69" rx="12" fill="#fff" stroke="#e6e4db"/>
+    <rect x="373" y="469" width="9" height="30" rx="4" fill="#d5a452"/>
+    <text x="402" y="479" fill="#574b37" font-family="Arial, sans-serif" font-size="14" font-weight="700">Troubleshoot and set expectations</text>
+    <text x="402" y="500" fill="#858071" font-family="Arial, sans-serif" font-size="12">Use the house guide; confirm details before advising</text>
+    <rect x="354" y="529" width="730" height="69" rx="12" fill="#fff4ee" stroke="#efd9ce"/>
+    <rect x="373" y="548" width="9" height="30" rx="4" fill="#d87360"/>
+    <text x="402" y="558" fill="#78483e" font-family="Arial, sans-serif" font-size="14" font-weight="700">Escalate access, safety, or urgent issues</text>
+    <text x="402" y="579" fill="#92746a" font-family="Arial, sans-serif" font-size="12">Do not guess codes, promise repairs, or delay emergency help</text>
+    <rect x="354" y="611" width="730" height="43" rx="11" fill="url(#sage)"/>
+    <text x="719" y="638" text-anchor="middle" fill="#314738" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing=".5">RESEARCH FIRST · PERSONALIZE · DOCUMENT · FOLLOW UP</text>
+  </g>
+</svg>

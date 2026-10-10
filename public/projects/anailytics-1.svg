@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121526" />
+      <stop offset="50%" stop-color="#0E101D" />
+      <stop offset="100%" stop-color="#18132B" />
+    </linearGradient>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#FB7185" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1F33" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#141728" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="450" fill="url(#bgGrad)" />
+
+  <!-- Ambient Glow Circles -->
+  <circle cx="200" cy="180" r="140" fill="#7C3AED" opacity="0.12" filter="url(#softGlow)" />
+  <circle cx="620" cy="240" r="130" fill="#FB7185" opacity="0.08" filter="url(#softGlow)" />
+
+  <!-- Outer Frame -->
+  <rect x="24" y="24" width="752" height="402" rx="20" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+
+  <!-- Top Status Bar -->
+  <g transform="translate(48, 48)">
+    <rect width="200" height="28" rx="8" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.3)" />
+    <circle cx="16" cy="14" r="4" fill="#34D399" />
+    <text x="28" y="18" fill="#E2E8F0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.5">COMPUTER VISION AI PIPELINE</text>
+  </g>
+
+  <g transform="translate(560, 48)">
+    <rect width="192" height="28" rx="8" fill="rgba(251,191,36,0.15)" stroke="rgba(251,191,36,0.35)" />
+    <text x="16" y="18" fill="#FBBF24" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="700">★ 2ND PLACE · CLHRF 2024</text>
+  </g>
+
+  <!-- Left: Live Optical Inspection Viewport -->
+  <g transform="translate(48, 100)">
+    <rect width="380" height="290" rx="16" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+    
+    <!-- Viewport Header -->
+    <text x="20" y="32" fill="#F8FAFC" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700">Optical Macro Frame</text>
+    <text x="20" y="50" fill="#94A3B8" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11">Calibrated Lighting · RGB Color Cast Norm</text>
+
+    <!-- Camera Reticle -->
+    <rect x="30" y="70" width="320" height="195" rx="12" fill="#0D0F18" stroke="rgba(255,255,255,0.06)" />
+    
+    <!-- Reticle Corner Guides -->
+    <path d="M 45 95 L 45 85 L 65 85" stroke="#A855F7" stroke-width="2" fill="none" stroke-linecap="round" />
+    <path d="M 335 95 L 335 85 L 315 85" stroke="#A855F7" stroke-width="2" fill="none" stroke-linecap="round" />
+    <path d="M 45 230 L 45 240 L 65 240" stroke="#A855F7" stroke-width="2" fill="none" stroke-linecap="round" />
+    <path d="M 335 230 L 335 240 L 315 240" stroke="#A855F7" stroke-width="2" fill="none" stroke-linecap="round" />
+
+    <!-- Nail ROI Bounding Box -->
+    <rect x="110" y="105" width="160" height="125" rx="24" fill="rgba(168,85,247,0.12)" stroke="#A855F7" stroke-width="1.5" stroke-dasharray="4,4" />
+    <path d="M 130 180 C 130 130, 250 130, 250 180 C 250 215, 130 215, 130 180 Z" fill="rgba(251,113,133,0.2)" stroke="#FB7185" stroke-width="2" />
+    
+    <rect x="118" y="112" width="105" height="20" rx="4" fill="rgba(14,16,29,0.85)" />
+    <text x="124" y="126" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600">ROI: NAIL_BED (99.1%)</text>
+  </g>
+
+  <!-- Right: ML Inference & Chromaticity Telemetry -->
+  <g transform="translate(452, 100)">
+    <rect width="300" height="290" rx="16" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+    
+    <text x="20" y="32" fill="#F8FAFC" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700">Telemetry &amp; Diagnostic Metric</text>
+    <text x="20" y="50" fill="#94A3B8" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11">CIE-LAB / HSV Pallor Indices</text>
+
+    <!-- Stat 1: CIE-LAB a* Channel -->
+    <g transform="translate(20, 75)">
+      <text x="0" y="14" fill="#E2E8F0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Chromaticity a* (Erythema)</text>
+      <text x="260" y="14" fill="#FB7185" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="end">28.45</text>
+      <rect x="0" y="22" width="260" height="6" rx="3" fill="#1E2337" />
+      <rect x="0" y="22" width="195" height="6" rx="3" fill="url(#primaryGrad)" />
+    </g>
+
+    <!-- Stat 2: Model Confidence -->
+    <g transform="translate(20, 130)">
+      <text x="0" y="14" fill="#E2E8F0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Inference Certainty Score</text>
+      <text x="260" y="14" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="end">98.4%</text>
+      <rect x="0" y="22" width="260" height="6" rx="3" fill="#1E2337" />
+      <rect x="0" y="22" width="245" height="6" rx="3" fill="#38BDF8" />
+    </g>
+
+    <!-- Stat 3: Pipeline Latency -->
+    <g transform="translate(20, 185)">
+      <text x="0" y="14" fill="#E2E8F0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Edge Pipeline Latency</text>
+      <text x="260" y="14" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="end">14.2 ms</text>
+      <rect x="0" y="22" width="260" height="6" rx="3" fill="#1E2337" />
+      <rect x="0" y="22" width="70" height="6" rx="3" fill="#34D399" />
+    </g>
+
+    <!-- Bottom Feature Tag -->
+    <g transform="translate(20, 240)">
+      <rect width="260" height="32" rx="8" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.25)" />
+      <text x="130" y="20" fill="#A855F7" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Non-Invasive Diagnostic Screener</text>
+    </g>
+  </g>
+</svg>
