@@ -2,13 +2,15 @@ import { CaseStudy } from '@/types/portfolio';
 
 const preferredProjectOrder = [
   "anailytics",
-  "lts-systems",
-  "hydro-flask-social-content",
-  "ember-property-management",
-  "ember-email-customer-support",
+  "navguino-rover",
+  "arduino-gas-leak",
+  "automated-trash-segregator",
   "cm-rest-house",
   "autosonic-car-accessories",
-  "editorial-layout-portfolio"
+  "editorial-layout-portfolio",
+  "hydro-flask-social-content",
+  "ember-property-management",
+  "ember-email-customer-support"
 ];
 
 export const projectsData: CaseStudy[] = ([
@@ -245,6 +247,7 @@ void loop() {
     sourceUrl: "https://github.com/SerVerestaaa/anailytics-research",
     docUrl: "/documents/aNAILytics_Thesis_Paper_DHVSU.pdf",
     images: [
+      { url: "/projects/anailytics/anailytics-cover.jpg", caption: "aNAILytics Thesis Team Poster — Don Honorio Ventura State University (BSCpE 4A7)", alt: "aNAILytics Thesis Cover Poster with Team" },
       { url: "/projects/anailytics/anailytics-thumb.jpg", caption: "aNAILytics Assembled 3D-Printed Desktop Diagnostic Kiosk Enclosure (Top/Isometric View)", alt: "aNAILytics Assembled 3D-Printed Desktop Kiosk Enclosure" },
       { url: "/projects/anailytics/anailytics-device-front.jpg", caption: "Physical Inspection Chamber with Finger Scanning Aperture and Recessed Camera Mount", alt: "aNAILytics Front Inspection Chamber and Camera Aperture" },
       { url: "/projects/anailytics/anailytics-touchscreen-live.jpg", caption: "7-inch Capacitive Touchscreen Running Kivy User Interface and Live Condition Probability Graph", alt: "Live Kivy Touchscreen Diagnostic Interface" },
@@ -486,129 +489,6 @@ void loop() {
       { url: "/projects/gas-leak/gas-leak-solenoid.jpg", caption: "12V Solenoid valve assembly mounted on mini demonstration LPG cylinder with red indicator LED active", alt: "12V Solenoid Valve on Mini LPG Tank" },
       { url: "/projects/gas-leak/gas-leak-wiring.jpg", caption: "Enclosure interior wiring harness: 16x2 I2C LCD backpack, red reset button terminals, buck converter, relay module, and power supply", alt: "Internal Enclosure Wiring and Component Layout" },
       { url: "/projects/gas-leak/gas-leak-assembly.jpg", caption: "Physical prototype casing fabrication, cutting, and component testing in the DHVSU laboratory", alt: "Team Fabrication and Hardware Assembly" }
-    ]
-  },
-
-  {
-    id: "lts-systems",
-    slug: "lts-systems",
-    title: "Ligaya Technology Solutions Systems Suite",
-    subtitle: "Custom Full-Stack Web Portals, Business Applications & Client Solutions",
-    summary: "A suite of web application platforms, business management systems, and technical software projects engineered at Ligaya Technology Solutions for local businesses, enterprises, and client initiatives.",
-    fullDescription: "During my work with Ligaya Technology Solutions, I contributed to building tailored web software, administrative dashboards, and custom database solutions for diverse clients. Projects ranged from inventory and transaction management systems to client portals and academic tech solutions. These platforms emphasize clean user interface design, secure role-based access control, indexed relational database schemas, and fast page load times.",
-    category: "Web & System Development",
-    tags: ["JavaScript", "PHP", "Python", "SQL", "HTML/CSS", "Full-Stack", "Web Portals", "Database Architecture"],
-    status: "Implemented",
-    timeframe: "2023 - Present",
-    role: "System & Web Developer",
-    teamDetails: "Ligaya Technology Solutions Engineering Team",
-    featured: true,
-    visibility: "published",
-    
-    problemStatement: "Small businesses and growing organizations struggle with manual paperwork, disjointed spreadsheet records, and outdated legacy software that lacks modern responsiveness, secure authentication, and real-time reporting.",
-    
-    objectives: [
-      "Engineer responsive web portals with secure authentication and role-based permissions (Admin, Staff, Client).",
-      "Design normalized MySQL database schemas for fast search queries and transaction integrity.",
-      "Implement data export capabilities (PDF reports, CSV logs) and real-time dashboard analytics."
-    ],
-    
-    myContributions: [
-      "Built frontend user interfaces using modern CSS variables, responsive grid layouts, and clean DOM interactions.",
-      "Developed backend PHP/Python API endpoints handling authentication sessions, CRUD database operations, and data sanitization.",
-      "Designed database tables, foreign key constraints, and SQL indexing strategies.",
-      "Performed client walkthroughs, technical troubleshooting, and server deployment setups."
-    ],
-    
-    systemArchitectureDescription: "Standard 3-tier web application architecture featuring a responsive frontend UI, RESTful API backend handling business logic and authentication, and a relational SQL database.",
-    
-    architectureDiagram: {
-      type: "web-stack",
-      nodes: [
-        { id: "fe", label: "Responsive Frontend UI (HTML5/CSS3/JS)", type: "ui" },
-        { id: "be", label: "Backend Web Server (PHP / Python Flask)", type: "mcu" },
-        { id: "auth", label: "Session & RBAC Auth Middleware", type: "logic" },
-        { id: "db", label: "Relational SQL Database (MySQL/MariaDB)", type: "cloud" }
-      ],
-      connections: [
-        { from: "fe", to: "be", label: "HTTPS / REST API Requests" },
-        { from: "be", to: "auth", label: "Validate Token / Session" },
-        { from: "auth", to: "db", label: "Indexed SQL Query / Commit" },
-        { from: "db", to: "fe", label: "JSON Data Response" }
-      ]
-    },
-    
-    components: [
-      { name: "Frontend Client Interface", category: "Interface", purpose: "Responsive, dark/light theme web interfaces optimized for desktop and mobile browsers." },
-      { name: "PHP / Python Server Endpoints", category: "Software", purpose: "Processes business logic, validates input fields, and handles data transactions." },
-      { name: "MySQL Relational Database", category: "Database", purpose: "Stores encrypted user credentials, transaction logs, and management records." }
-    ],
-    
-    technicalImplementation: "Security is prioritized through prepared SQL statements (PDO/MySQLi) to prevent SQL injection, password hashing using `bcrypt`, input sanitization against XSS attacks, and CSRF token verification on state-modifying POST requests.",
-    
-    codeSnippets: [
-      {
-        title: "Secure SQL Transaction & Session Authentication Middleware",
-        language: "php",
-        code: `<?php
-session_start();
-require_once 'db_config.php';
-
-function verify_admin_session() {
-    if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'ADMIN') {
-        http_response_code(403);
-        echo json_encode(["status" => "error", "message" => "Unauthorized access."]);
-        exit();
-    }
-}
-
-// Prepared Statement Query Example
-function get_system_metrics($pdo) {
-    verify_admin_session();
-    $stmt = $pdo->prepare("SELECT status, COUNT(*) as total FROM transactions WHERE date >= CURDATE() GROUP BY status");
-    $stmt->execute();
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}`,
-        explanation: "Backend PHP authorization check and prepared SQL transaction query."
-      }
-    ],
-    
-    challengesAndDecisions: [
-      {
-        challenge: "Slow query execution times when rendering dashboard analytics over thousands of legacy database records.",
-        decision: "Optimized database tables by adding composite indexes on commonly queried date and status columns.",
-        outcome: "Reduced page load query response times from 1.8 seconds down to under 120ms."
-      }
-    ],
-    
-    testingAndValidation: "Conducted security penetration tests (SQLi, XSS, CSRF injection attempts), responsive layout testing across 8 viewport sizes, and database transaction load testing.",
-    
-    resultsAndLimitations: {
-      implemented: [
-        "Deployed functional web portals for client business operations.",
-        "Role-based access control dashboards with analytics export."
-      ],
-      tested: [
-        "Input sanitization and query optimization under multi-user concurrency."
-      ],
-      limitations: [
-        "Client non-disclosure agreements (NDAs) restrict publishing proprietary client names and source code repositories for specific enterprise projects."
-      ],
-      futureWork: [
-        "Migrate client applications to modern Next.js microservices architecture for enhanced static generation and server-side rendering."
-      ]
-    },
-    
-    lessonsLearned: [
-      "Designing clean data models up front saves hundreds of hours of backend refactoring later.",
-      "Clear communication with non-technical business stakeholders is just as critical as writing clean code."
-    ],
-    
-    demoUrl: "",
-    sourceUrl: "",
-    docUrl: "",
-    images: [
-      { url: "/projects/lts-1.svg", caption: "Ligaya Technology Solutions Full-Stack Web Architecture", alt: "LTS Systems Architecture" }
     ]
   },
 

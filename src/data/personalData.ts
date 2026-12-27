@@ -10,7 +10,7 @@ export const personalInfo: PersonalInfo = {
     "Before I wrote firmware or React components, I learned to communicate through layout. I served as school newspaper layout editor for three years (2017–2020) and as layout editor for collaborative desktop publishing that reached regional qualifiers. That work trained my eye for typography, grid structure, visual hierarchy, and readable information design—skills I still use every day.",
     "That editorial foundation grew into graphics design work (publications, spreads, and campaign materials) and naturally led me toward front-end development: HTML/CSS, responsive interfaces, and now Next.js—because building a screen is still composition, just with interactive constraints. I am very proficient with Adobe InDesign, Adobe Photoshop, Adobe Premiere Pro, and Canva for layout, image editing, video editing, and visual content creation.",
     "I am also very proficient with ChatGPT, Claude, and Gemini as AI productivity tools for research support, brainstorming, drafting, and summarization. I review AI-generated information and edit outputs before using them.",
-    "I am a Computer Engineering graduate from Pampanga State University (DHVSU) with hands-on work in embedded systems, computer vision research (aNAILytics), robotics, and client systems at Ligaya Technology Solutions. I aim to bring together visual design discipline and engineering rigor in roles that value both craft and implementation."
+    "I am a Computer Engineering graduate from Pampanga State University (DHVSU) with hands-on work in embedded systems, computer vision research (aNAILytics), robotics, and full-stack web applications. I aim to bring together visual design discipline and engineering rigor in roles that value both craft and implementation."
   ],
   philosophyText: [
     "1. Layout is engineering for the eye—whether the medium is newsprint, a poster, or a React page.",
@@ -22,9 +22,9 @@ export const personalInfo: PersonalInfo = {
   address: "#512 Purok 3 San Vicente (Ebus), Guagua, Pampanga, Philippines",
   location: "Guagua, Pampanga, Philippines",
   github: "https://github.com/SerVerestaaa",
-  linkedin: "https://www.linkedin.com/in/jhosua-carl-camacho-b624741a2",
-  resumeUrl: "/documents/Jhosua_Carl_Camacho_Resume.pdf",
-  resumeFileName: "Jhosua_Carl_Camacho_Resume.pdf",
+  linkedin: "https://www.linkedin.com/in/jccmch",
+  resumeUrl: "/documents/Jhosua_Carl_N_Camacho_CV.pdf",
+  resumeFileName: "Jhosua_Carl_N_Camacho_CV.pdf",
   resumeAvailable: true,
   availabilityStatus: "Open to Computer Engineering, Embedded Systems, Software Engineering, Tech Solutions, and remote virtual-assistant support opportunities.",
   directorsLister: [
@@ -99,28 +99,50 @@ export const experienceData: ExperienceItem[] = [
     notes: "Official internship engagement."
   },
   {
-    id: "ligaya-tech",
-    organization: "Ligaya Technology Solutions",
-    role: "System & Web Developer / Technical Specialist",
-    type: "Technical Work",
-    timeframe: "2023 - Present",
-    location: "Central Luzon, Philippines",
-    summary: "Develop web-based systems, custom software solutions, database architectures, and technical projects for companies, local businesses, and academic initiatives.",
+    id: "guagua-municipality-it-support",
+    organization: "Municipality of Guagua – Office of the Municipal Mayor",
+    role: "IT Support / Government Intern",
+    type: "Internship",
+    timeframe: "Sep 14, 2026 – Dec 11, 2026",
+    location: "Guagua, Pampanga, Philippines",
+    summary: "Supported municipal office operations through computer and server maintenance, end-user assistance, government-affiliated website support, and administrative document handling.",
     responsibilities: [
-      "Designed and implemented full-stack web applications, management portals, and database systems tailored to client specifications.",
-      "Collaborated on technical solutions and thesis-related hardware-software development projects for academic and enterprise clients.",
-      "Integrated backend APIs, database models (MySQL/PostgreSQL/SQLite), and responsive frontend interfaces.",
-      "Performed hardware-software troubleshooting, system maintenance, and deployment preparation for custom technology builds."
+      "Troubleshot, repaired, and maintained office desktop computers, laptops, and servers.",
+      "Diagnosed and resolved computer hardware and software issues for government employees.",
+      "Assisted with servers supporting government-affiliated websites.",
+      "Encoded, prepared, and organized office records and administrative paperwork.",
+      "Assisted municipal employees with daily technical and administrative tasks."
     ],
-    toolsAndTech: ["Python", "JavaScript", "PHP", "Java", "HTML/CSS", "Bootstrap", "MySQL", "Flask", "Node.js", "Git"],
+    toolsAndTech: ["IT Support", "Hardware Troubleshooting", "Software Troubleshooting", "Server Maintenance", "Website Support", "Document Management"],
     keyAccomplishments: [
-      "Delivered multiple end-to-end management portals and database systems for local clients.",
-      "Engineered hardware-software integration workflows for specialized technical solutions.",
-      "Maintained consistent client satisfaction and robust system reliability."
+      "Maintained office computers, laptops, and servers supporting municipal employees.",
+      "Provided technical assistance and supported government-affiliated websites."
     ],
-    relatedProjects: ["lts-systems"],
     verified: true,
-    notes: "Core technical development and solutions work."
+    notes: "Government IT support internship."
+  },
+  {
+    id: "independent-computer-hardware-technician",
+    organization: "Personal / Freelance Experience",
+    role: "Independent Computer Hardware Technician",
+    type: "Technical Work",
+    timeframe: "High School – Present",
+    location: "Pampanga, Philippines",
+    summary: "Built, upgraded, and repaired desktop computers; diagnosed desktop and laptop hardware and software issues; and performed game console troubleshooting and maintenance.",
+    responsibilities: [
+      "Built, assembled, upgraded, and repaired desktop computers based on hardware requirements and user needs.",
+      "Diagnosed hardware and software issues on desktop computers and laptops.",
+      "Troubleshot, repaired, and maintained game consoles.",
+      "Installed and configured computer components, operating systems, and essential software.",
+      "Developed practical knowledge of hardware compatibility, system maintenance, and electronic troubleshooting through hands-on experience."
+    ],
+    toolsAndTech: ["PC Assembly", "Hardware Diagnostics", "Laptop Repair", "Game Console Repair", "Windows Installation", "System Maintenance"],
+    keyAccomplishments: [
+      "Built and repaired desktop computers and laptops for personal and freelance needs.",
+      "Applied hands-on troubleshooting across computer systems and game consoles."
+    ],
+    verified: true,
+    notes: "Independent practical and freelance experience."
   }
 ];
 
@@ -182,12 +204,12 @@ export const skillCategoriesData: SkillCategoryGroup[] = [
     description: "Core programming languages, scripting, and system logic execution.",
     skills: [
       { name: "Python", category: "Programming", description: "Data processing, Flask API development, OpenCV/TensorFlow pipelines, Tkinter multi-window GUIs.", level: "Advanced", verified: true, relatedProjects: ["anailytics"] },
-      { name: "Java", category: "Programming", description: "Object-oriented desktop and database applications, lending management systems, GUI interfaces.", level: "Proficient", verified: true, relatedProjects: ["lts-systems"] },
+      { name: "Java", category: "Programming", description: "Object-oriented desktop and database applications, lending management systems, GUI interfaces.", level: "Proficient", verified: true },
       { name: "C / C++", category: "Embedded Programming", description: "Microcontroller firmware development, memory management, hardware interrupts.", level: "Proficient", verified: true, relatedProjects: ["navguino-rover", "arduino-gas-leak", "automated-trash-segregator"] },
-      { name: "JavaScript / TypeScript", category: "Web Languages", description: "Frontend DOM interaction, modern React/Next.js dynamic web applications.", level: "Proficient", verified: true, relatedProjects: ["lts-systems", "cm-rest-house", "autosonic-car-accessories"] },
+      { name: "JavaScript / TypeScript", category: "Web Languages", description: "Frontend DOM interaction, modern React/Next.js dynamic web applications.", level: "Proficient", verified: true, relatedProjects: ["cm-rest-house", "autosonic-car-accessories"] },
       { name: "Flutter", category: "Mobile Development", description: "Cross-platform mobile UI development and responsive widget architectures.", level: "Proficient", verified: true },
-      { name: "PHP", category: "Web Development", description: "Backend web scripts, server-side data processing, relational database connectivity.", level: "Proficient", verified: true, relatedProjects: ["lts-systems", "cm-rest-house"] },
-      { name: "HTML5 / CSS3 / Bootstrap", category: "Frontend Design", description: "Semantic markups, responsive styling, design layouts, and dark theme visual systems.", level: "Advanced", verified: true, relatedProjects: ["lts-systems", "cm-rest-house", "editorial-layout-portfolio", "autosonic-car-accessories"] }
+      { name: "PHP", category: "Web Development", description: "Backend web scripts, server-side data processing, relational database connectivity.", level: "Proficient", verified: true, relatedProjects: ["cm-rest-house"] },
+      { name: "HTML5 / CSS3 / Bootstrap", category: "Frontend Design", description: "Semantic markups, responsive styling, design layouts, and dark theme visual systems.", level: "Advanced", verified: true, relatedProjects: ["cm-rest-house", "editorial-layout-portfolio", "autosonic-car-accessories"] }
     ]
   },
   {
@@ -196,7 +218,7 @@ export const skillCategoriesData: SkillCategoryGroup[] = [
     skills: [
       { name: "Newspaper & Magazine Layout", category: "Editorial Design", description: "Multi-column newspaper and magazine layouts, mastheads, feature spreads, and print-ready pages. Dyaryo means newspaper in Filipino; TAGSIBOL is the school publication organization; RSPC is the competition.", level: "Advanced", verified: true, relatedProjects: ["editorial-layout-portfolio"] },
       { name: "Collaborative Desktop Publishing", category: "Competition Design", description: "Team-based publication layout for regional-qualifier collaborative desktop publishing events.", level: "Proficient", verified: true, relatedProjects: ["editorial-layout-portfolio"] },
-      { name: "Visual Hierarchy & Typography", category: "Design Fundamentals", description: "Headline scale, whitespace, alignment, and readability—carried into UI and component design.", level: "Advanced", verified: true, relatedProjects: ["editorial-layout-portfolio", "autosonic-car-accessories", "cm-rest-house", "lts-systems"] },
+      { name: "Visual Hierarchy & Typography", category: "Design Fundamentals", description: "Headline scale, whitespace, alignment, and readability—carried into UI and component design.", level: "Advanced", verified: true, relatedProjects: ["editorial-layout-portfolio", "autosonic-car-accessories", "cm-rest-house"] },
       { name: "Adobe InDesign", category: "Design Software", description: "Advanced use of Adobe InDesign to design school newspaper pages, multi-page publications, and print-ready layouts, including typography and page composition.", level: "Advanced", verified: true, relatedProjects: ["editorial-layout-portfolio"] },
       { name: "Adobe Photoshop", category: "Image Editing", description: "Advanced image editing, compositing, retouching, and preparation of visual assets for print and digital use.", level: "Advanced", verified: true, relatedProjects: ["hydro-flask-social-content", "editorial-layout-portfolio"] },
       { name: "Adobe Premiere Pro", category: "Video Editing", description: "Advanced timeline-based video editing, clip sequencing, transitions, and export for digital content.", level: "Advanced", verified: true },
@@ -216,9 +238,9 @@ export const skillCategoriesData: SkillCategoryGroup[] = [
     category: "Databases & Web Systems",
     description: "Relational database structures, web server APIs, and client-server portals.",
     skills: [
-      { name: "MySQL / MariaDB", category: "Databases", description: "Relational schema design, indexed queries, client management data portals, loan tracking databases.", level: "Proficient", verified: true, relatedProjects: ["lts-systems", "cm-rest-house"] },
+      { name: "MySQL / MariaDB", category: "Databases", description: "Relational schema design, indexed queries, client management data portals, loan tracking databases.", level: "Proficient", verified: true, relatedProjects: ["cm-rest-house"] },
       { name: "SQLite", category: "Databases", description: "Embedded lightweight databases for edge logging and local desktop applications.", level: "Proficient", verified: true },
-      { name: "REST APIs & Flask", category: "Backend Frameworks", description: "Building HTTP endpoints connecting web dashboards to hardware states and Python models.", level: "Proficient", verified: true, relatedProjects: ["lts-systems"] }
+      { name: "REST APIs & Flask", category: "Backend Frameworks", description: "Building HTTP endpoints connecting web dashboards to hardware states and Python models.", level: "Proficient", verified: true }
     ]
   },
   {
