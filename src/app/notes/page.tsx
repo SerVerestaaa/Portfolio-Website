@@ -2,37 +2,24 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import {
-  BookOpen,
-  Clock,
-  ArrowRight,
-  Search,
-  Filter,
-  Calendar,
-} from 'lucide-react';
+import { Search, X, ArrowRight, Clock } from 'lucide-react';
 import { notesData } from '@/data/notesData';
-import SpotlightCard from '@/components/SpotlightCard';
 
 export default function NotesPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const publishedNotes = useMemo(() => {
-    return notesData.filter((n) => n.published);
-  }, []);
-
-  const categories = useMemo(() => {
-    const cats = new Set(publishedNotes.map((n) => n.category));
-    return ['All', ...Array.from(cats)];
-  }, [publishedNotes]);
+  const publishedNotes = useMemo(() => notesData.filter((n) => n.published), []);
+  const categories = useMemo(
+    () => ['ALL', ...Array.from(new Set(publishedNotes.map((n) => n.category)))],
+    [publishedNotes]
+  );
 
   const filteredNotes = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return publishedNotes.filter((note) => {
-      if (selectedCategory !== 'All' && note.category !== selectedCategory) {
-        return false;
-      }
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase();
+      if (selectedCategory !== 'ALL' && note.category !== selectedCategory) return false;
+      if (!q) return true;
       return (
         note.title.toLowerCase().includes(q) ||
         note.summary.toLowerCase().includes(q) ||
@@ -42,157 +29,121 @@ export default function NotesPage() {
   }, [publishedNotes, selectedCategory, searchQuery]);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 relative z-10">
-      {/* 1. Header */}
-      <div className="space-y-4 border-b border-[var(--border-main)] pb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[var(--accent-violet)] text-xs rounded-full font-mono font-bold tracking-wide">
-          <BookOpen className="w-3.5 h-3.5 text-[var(--accent-rose)]" />
-          <span>ENGINEERING LOGBOOK &amp; WRITE-UPS</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text-heading)] tracking-tight">
-          Technical Notes &amp; Systems Articles
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-body)] max-w-3xl leading-relaxed">
-          Practical project write-ups on embedded firmware, sensor behavior, serial communication, robotics, and hardware troubleshooting—with prototype limits called out where they matter.
-        </p>
-      </div>
+    <div className="relative z-10 border-b border-[var(--border-main)]">
+      {/* Header */}
+      <section className="border-b border-[var(--border-main)] bg-[var(--bg-main)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-cyan)]">
+                Field Log // {publishedNotes.length} Articles
+              </div>
+              <h1 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-[var(--text-heading)] leading-[0.98]">
+                Engineering <span className="text-[var(--accent-magenta)] neon-magenta">Notes</span>
+              </h1>
+              <p className="font-serif-ed text-sm sm:text-base text-[var(--text-body)] max-w-2xl">
+                Concise write-ups on firmware, sensors, camera pipelines, and system architecture.
+              </p>
+            </div>
 
-      {/* 2. Interactive Search & Filter Controls */}
-      <SpotlightCard className="p-6 rounded-2xl border border-[var(--border-main)] space-y-4 shadow-md">
-        <div className="flex flex-col sm:flex-row items-center gap-3">
-          <div className="relative w-full sm:flex-1">
-            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search engineering articles (e.g. LiDAR, UART, MQ-2, Arduino, Calibration)..."
-              className="w-full pl-10 pr-4 py-2.5 bg-[var(--bg-card)] border border-[var(--border-main)] focus:border-[var(--accent-violet)] rounded-xl text-xs text-[var(--text-heading)] focus:outline-none transition-colors"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--text-muted)] hover:text-[var(--text-heading)] font-mono"
-              >
-                Clear
-              </button>
-            )}
+            <div className="relative w-full lg:w-80 shrink-0">
+              <Search className="w-4 h-4 text-[var(--accent-magenta)] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search notes..."
+                className="w-full pl-10 pr-9 py-3 bg-[var(--bg-surface)] border border-[var(--border-main)] focus:border-[var(--accent-magenta)] text-xs font-mono text-[var(--text-heading)] placeholder:text-[var(--text-muted)] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--accent-magenta)] cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
 
-          {(selectedCategory !== 'All' || searchQuery) && (
+          <div className="flex flex-wrap gap-2 pt-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] border transition-colors cursor-pointer ${
+                  selectedCategory === cat
+                    ? 'bg-[var(--accent-magenta)] text-[#F3EFFA] border-[var(--accent-magenta)] font-bold'
+                    : 'bg-transparent text-[var(--text-body)] border-[var(--border-main)] hover:border-[var(--text-heading)] hover:text-[var(--text-heading)]'
+                }`}
+              >
+                {cat === 'ALL' ? 'All Topics' : cat}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Index List (Newspaper-clean, ultra scannable!) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[var(--border-main)]">
+        {filteredNotes.length === 0 ? (
+          <div className="py-20 text-center space-y-4">
+            <div className="font-display text-2xl font-bold uppercase text-[var(--text-heading)]">No Articles Found</div>
             <button
               onClick={() => {
-                setSelectedCategory('All');
+                setSelectedCategory('ALL');
                 setSearchQuery('');
               }}
-              className="px-3.5 py-2.5 bg-[var(--bg-card)] border border-[var(--border-main)] hover:border-[var(--accent-rose)] text-[var(--accent-rose)] text-xs font-mono font-bold rounded-xl transition-colors shrink-0"
+              className="px-5 py-2.5 bg-[var(--accent-magenta)] text-[#F3EFFA] font-mono text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
             >
               Reset Filters
             </button>
-          )}
-        </div>
-
-        {/* Categories */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs text-[var(--text-muted)] font-mono flex items-center gap-1 mr-1">
-            <Filter className="w-3.5 h-3.5 text-[var(--accent-violet)]" />
-            Category:
-          </span>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-                selectedCategory === cat
-                  ? 'bg-gradient-to-r from-violet-600 to-rose-500 text-white font-bold shadow-xs'
-                  : 'bg-[var(--bg-card)] border border-[var(--border-main)] text-[var(--text-body)] hover:text-[var(--text-heading)] hover:border-[var(--accent-violet)]/50'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </SpotlightCard>
-
-      {/* 3. Notes Articles List */}
-      <div className="space-y-6">
-        {filteredNotes.length === 0 ? (
-          <div className="p-12 text-center space-y-3 bg-[var(--bg-card)] border border-[var(--border-main)] rounded-3xl">
-            <p className="text-base font-bold text-[var(--text-heading)]">No articles match your query</p>
-            <p className="text-xs text-[var(--text-body)]">
-              Try adjusting your search terms or reset the filter.
-            </p>
-            <button
-              onClick={() => {
-                setSelectedCategory('All');
-                setSearchQuery('');
-              }}
-              className="px-4 py-2 bg-gradient-to-r from-violet-600 to-rose-500 text-white text-xs font-bold rounded-xl"
-            >
-              Reset All Filters
-            </button>
           </div>
         ) : (
-          filteredNotes.map((note) => (
-            <SpotlightCard
+          filteredNotes.map((note, idx) => (
+            <Link
               key={note.slug}
-              className="p-6 sm:p-8 rounded-3xl space-y-5 shadow-lg border border-[var(--border-main)]"
+              href={`/notes/${note.slug}`}
+              className="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center hover:bg-[var(--bg-surface)]/60 -mx-4 px-4 sm:-mx-6 sm:px-6 transition-colors"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-main)] pb-4 text-xs font-mono">
-                <span className="px-3 py-1 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[var(--accent-violet)] font-bold rounded-lg uppercase">
-                  {note.category}
+              <div className="lg:col-span-2 font-mono text-xs flex lg:flex-col gap-3 lg:gap-1">
+                <span className="text-[var(--accent-magenta)] font-bold">
+                  NO. {String(idx + 1).padStart(2, '0')}
                 </span>
-                <div className="flex items-center gap-3 text-[var(--text-muted)]">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-[var(--accent-rose)]" />
-                    {note.date}
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-[var(--accent-violet)]" />
-                    {note.readTime}
-                  </span>
-                </div>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase tracking-[0.1em]">
+                  {note.date}
+                </span>
               </div>
 
-              <div className="space-y-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-heading)]">
-                  <Link
-                    href={`/notes/${note.slug}`}
-                    className="hover:text-[var(--accent-violet)] transition-colors inline-flex items-center gap-2"
-                  >
-                    {note.title}
-                  </Link>
+              <div className="lg:col-span-7 space-y-2">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cyan)]">
+                  {note.category}
+                </div>
+                <h2 className="font-serif-ed text-xl sm:text-2xl text-[var(--text-heading)] group-hover:text-[var(--accent-magenta)] transition-colors leading-snug">
+                  {note.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--text-body)] line-clamp-2 leading-relaxed">
                   {note.summary}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[var(--border-main)] flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {note.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[var(--text-muted)] text-[10px] rounded-md font-mono"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-
-                <Link
-                  href={`/notes/${note.slug}`}
-                  className="px-4 py-2 bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-main)] hover:border-[var(--accent-violet)] text-[var(--accent-violet)] font-bold flex items-center gap-1.5 text-xs rounded-xl transition-colors shadow-xs"
-                >
-                  <span>Read Article</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-rose)]" />
-                </Link>
+              <div className="lg:col-span-3 flex lg:flex-col lg:items-end justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                  <Clock className="w-3.5 h-3.5 text-[var(--accent-magenta)]" />
+                  {note.readTime}
+                </span>
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--text-heading)] group-hover:text-[var(--accent-magenta)] transition-colors">
+                  <span>Read</span>
+                  <span className="w-7 h-7 rounded-full border border-current flex items-center justify-center">
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </span>
               </div>
-            </SpotlightCard>
+            </Link>
           ))
         )}
-      </div>
+      </section>
     </div>
   );
 }
