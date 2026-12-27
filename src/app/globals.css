@@ -77,6 +77,49 @@ body {
   line-height: 1.6;
 }
 
+.home-hero-image {
+  opacity: 0.25;
+  object-position: 72% center;
+}
+
+html.dark .home-hero-image {
+  opacity: 0.95;
+}
+
+.home-hero-scrim-dark {
+  display: none;
+}
+
+html.dark .home-hero-scrim-dark {
+  display: block;
+}
+
+.home-hero-scrim-light {
+  display: block;
+}
+
+html.dark .home-hero-scrim-light {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  html.dark .home-hero-image {
+    opacity: 0.65;
+  }
+
+  html.dark .home-hero-scrim-dark {
+    background:
+      linear-gradient(90deg, rgba(7, 6, 12, 0.95), rgba(7, 6, 12, 0.82)),
+      linear-gradient(0deg, rgba(7, 6, 12, 0.94), transparent 36%);
+  }
+
+  .home-hero-scrim-light {
+    background:
+      linear-gradient(90deg, rgba(242, 232, 217, 0.97), rgba(242, 232, 217, 0.9)),
+      linear-gradient(0deg, rgba(242, 232, 217, 0.94), transparent 36%);
+  }
+}
+
 @keyframes page-enter {
   from {
     opacity: 0;

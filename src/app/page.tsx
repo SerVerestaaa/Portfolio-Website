@@ -24,18 +24,18 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-right dark:opacity-95 light:opacity-25 transition-opacity duration-300"
+            className="home-hero-image object-cover object-right transition-opacity duration-300"
           />
           {/* Left-to-right scrim ensuring crisp typography contrast in both themes */}
           <div
-            className="absolute inset-0 dark:block hidden"
+            className="home-hero-scrim-dark absolute inset-0"
             style={{
               background:
                 'linear-gradient(90deg, rgba(7,6,12,0.97) 0%, rgba(7,6,12,0.88) 38%, rgba(7,6,12,0.34) 72%, rgba(7,6,12,0.12) 100%), linear-gradient(0deg, rgba(7,6,12,0.95) 0%, rgba(7,6,12,0) 24%)',
             }}
           />
           <div
-            className="absolute inset-0 dark:hidden block"
+            className="home-hero-scrim-light absolute inset-0"
             style={{
               background:
                 'linear-gradient(90deg, rgba(242,232,217,0.98) 0%, rgba(242,232,217,0.90) 48%, rgba(242,232,217,0.45) 100%)',
@@ -329,7 +329,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* E. CAPABILITIES 4-COLUMN STRIP + CIRCULAR GET-IN-TOUCH SEAL        */}
+      {/* E. CAPABILITIES + CONTACT CARD                                    */}
       {/* ================================================================= */}
       <section id="capabilities" className="border-b border-[var(--border-main)]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
@@ -396,20 +396,33 @@ export default function HomePage() {
           {/* Right Circular Seal Contact CTA */}
           <Link
             href="/contact"
-            className="lg:col-span-3 p-10 flex flex-col items-center justify-center text-center gap-4 text-[#F3EFFA] transition-opacity hover:opacity-95"
-            style={{
-              background: 'linear-gradient(155deg, var(--accent-magenta), #6D104B)',
-            }}
+            className="group lg:col-span-3 p-6 sm:p-8 lg:p-7 border-t lg:border-t-0 lg:border-l border-[var(--border-main)] bg-[var(--bg-surface)] flex flex-col justify-between gap-7 transition-colors hover:bg-[var(--bg-card)]"
           >
-            <div className="w-36 h-36 rounded-full border-2 border-[var(--accent-cyan)] flex flex-col items-center justify-center gap-2 p-4">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] leading-snug">
-                Get In Touch
+            <div className="flex items-center justify-between gap-4">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-magenta)]">
+                Contact // 01
               </span>
-              <span className="w-7 h-7 rounded-full border border-white/80 flex items-center justify-center">
-                <ArrowRight className="w-3.5 h-3.5" />
+              <span className="w-9 h-9 rounded-full border border-[var(--border-main)] text-[var(--accent-cyan)] flex items-center justify-center transition-colors group-hover:border-[var(--accent-cyan)]">
+                <ArrowRight className="w-4 h-4" />
               </span>
             </div>
-            <div className="font-mono text-[11px] opacity-90">{personalInfo.email}</div>
+            <div>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-[var(--text-heading)]">
+                Let’s work together.
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-body)]">
+                Have a project, role, or question? Send me a message.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-[var(--border-main)] space-y-3">
+              <p className="font-mono text-[10px] sm:text-[11px] break-all text-[var(--text-muted)]">
+                {personalInfo.email}
+              </p>
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-cyan)]">
+                Get in touch
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
           </Link>
         </div>
       </section>
