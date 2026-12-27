@@ -1,20 +1,27 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Chakra_Petch, Zen_Old_Mincho, Azeret_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import AnimatedBackground from '@/components/AnimatedBackground';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const chakraPetch = Chakra_Petch({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-sans',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-display',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const zenOldMincho = Zen_Old_Mincho({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const azeretMono = Azeret_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-mono',
@@ -23,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'JC Camacho | Computer Engineer & Systems Integrator',
-  description: 'Personal portfolio and technical case studies of JC Camacho (BSCpE). Embedded systems, computer vision, robotics, AI/ML, and full-stack web development.',
+  description: 'Personal portfolio and technical case studies of JC Camacho (BSCpE). Embedded systems, computer vision, robotics, AI/ML, editorial layout, and full-stack web development.',
   keywords: [
     'JC Camacho',
     'Computer Engineer',
@@ -44,7 +51,7 @@ export const metadata: Metadata = {
     title: 'JC Camacho | Computer Engineer Portfolio',
     description: 'Engineering the bridge between hardware, software, and intelligent systems.',
     url: 'https://jccamacho-cpe.vercel.app',
-    siteName: 'JC Camacho Computer Engineering Lab',
+    siteName: 'JC Camacho Lab',
     locale: 'en_US',
     type: 'website',
   },
@@ -64,19 +71,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark scroll-smooth ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
-      <body className="antialiased min-h-screen flex flex-col selection:bg-[#A855F7] selection:text-white transition-colors duration-300">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`dark scroll-smooth ${chakraPetch.variable} ${zenOldMincho.variable} ${azeretMono.variable}`}
+    >
+      <body className="antialiased min-h-screen flex flex-col selection:bg-[#FF2E88] selection:text-[#F3EFFA] transition-colors duration-300">
         <ThemeProvider>
-          {/* Animated Canvas Constellation Background across ALL pages */}
+          {/* Drafting Grid, Ambient Neon Glow & Subtle 90s CRT Scanlines */}
           <AnimatedBackground />
 
           {/* Navigation */}
-          <Suspense fallback={<div className="h-20" />}>
+          <Suspense fallback={<div className="h-16" />}>
             <Navbar />
           </Suspense>
 
           {/* Main Content Area */}
-          <main className="flex-1 pt-20 relative z-10">
+          <main className="flex-1 pt-16 relative z-10">
             {children}
           </main>
 

@@ -1,411 +1,417 @@
 import React from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Code,
-  Cpu,
-  Award,
-  Send,
-  FileText,
-  ShieldCheck,
-  Activity,
-  Zap,
-  Wrench,
-  CheckCircle2,
-  Terminal,
-  ExternalLink,
-  Flame,
-  Layers,
-  Sparkles
-} from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '@/components/SocialIcons';
-import { personalInfo, experienceData, skillCategoriesData } from '@/data/personalData';
+import Image from 'next/image';
+import { ArrowRight, ArrowDown } from 'lucide-react';
+import { personalInfo, experienceData, awardData } from '@/data/personalData';
 import { projectsData } from '@/data/projectsData';
-import AnimatedBackground from '@/components/AnimatedBackground';
-import AnimatedTypewriter from '@/components/AnimatedTypewriter';
-import AnimatedProjectCard from '@/components/AnimatedProjectCard';
-import PortraitHeroCard from '@/components/PortraitHeroCard';
-import SystemsArchitectureBridge from '@/components/SystemsArchitectureBridge';
-import HardwarePinoutExplorer from '@/components/HardwarePinoutExplorer';
-import LiveSystemStatus from '@/components/LiveSystemStatus';
-import SpotlightCard from '@/components/SpotlightCard';
+import CyberStageProjects from '@/components/CyberStageProjects';
 
 export default function HomePage() {
-  const featuredProjects = projectsData.filter((project) => project.featured && project.visibility === 'published');
-
-  const heroPhrases = [
-    "Designing editorial layouts and visual content—from Dyaryo to responsive web UI...",
-    "Building 4WD rover control with ultrasonic scanning, obstacle avoidance, and sensor integration...",
-    "Developing OpenCV and TensorFlow Lite computer-vision workflows for edge devices...",
-    "Prototyping gas-leak detection with alarm logic, LCD telemetry, and solenoid shutoff...",
-    "Creating full-stack web systems with responsive interfaces, APIs, and relational data...",
-    "Supporting customers with clear email replies, ticket research, triage, and escalation...",
-    "Handling guest inquiries with listing research, reservation support, and issue prioritization..."
-  ];
+  const publishedProjects = projectsData.filter((p) => p.visibility === 'published');
+  const featuredAward = awardData[0];
 
   return (
-    <div className="relative min-h-screen space-y-24 pb-24 overflow-hidden">
-      {/* A. HERO SECTION */}
-      <section className="relative min-h-[85vh] flex items-center justify-center pt-4 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden z-10">
-        <div className="max-w-7xl w-full mx-auto space-y-8">
-          {/* Live System Telemetry Status Bar */}
-          <LiveSystemStatus />
+    <div className="relative z-10 overflow-x-hidden">
+      {/* ================================================================= */}
+      {/* A. HERO — Neo Mirai Composition × 90's Anime Cyberpunk Skyline     */}
+      {/* ================================================================= */}
+      <section className="relative border-b border-[var(--border-main)] min-h-[620px] lg:min-h-[680px] flex items-stretch overflow-hidden">
+        {/* Full-bleed generated 90's anime cyberpunk rooftop artwork */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/images/cyberpunk-hero.jpg"
+            alt="90s anime cyberpunk rooftop engineer overlooking neon skyline"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-right dark:opacity-95 light:opacity-25 transition-opacity duration-300"
+          />
+          {/* Left-to-right scrim ensuring crisp typography contrast in both themes */}
+          <div
+            className="absolute inset-0 dark:block hidden"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(7,6,12,0.97) 0%, rgba(7,6,12,0.88) 38%, rgba(7,6,12,0.34) 72%, rgba(7,6,12,0.12) 100%), linear-gradient(0deg, rgba(7,6,12,0.95) 0%, rgba(7,6,12,0) 24%)',
+            }}
+          />
+          <div
+            className="absolute inset-0 dark:hidden block"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(242,232,217,0.98) 0%, rgba(242,232,217,0.90) 48%, rgba(242,232,217,0.45) 100%)',
+            }}
+          />
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Hero Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[var(--accent-violet)] text-xs rounded-full font-mono font-bold shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-rose)]" />
-                <span>COMPUTER SYSTEMS ENGINEER · BSCpE GRADUATE</span>
-              </div>
-
-              <div className="space-y-3">
-                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[var(--text-heading)] tracking-tight leading-[1.08]">
-                  JC <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-rose-500">CAMACHO</span>
-                </h1>
-                
-                <div className="text-lg sm:text-2xl font-bold text-[var(--accent-violet)] min-h-[56px] leading-snug">
-                  <AnimatedTypewriter phrases={heroPhrases} typingSpeed={55} deletingSpeed={30} />
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-[var(--text-body)] leading-relaxed max-w-2xl font-normal">
-                Computer Engineer with hands-on work in embedded systems, computer vision, robotics, and full-stack web development. Also Remote Ready VA-trained, with skills in graphic design and social media management and training in customer email support and property-management assistance. Practice includes research, guest messaging, ticket triage, and escalation.
-              </p>
-
-              {/* Hero Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-3.5 text-xs font-bold">
-                <Link
-                  href="/projects"
-                  className="px-6 py-3.5 bg-gradient-to-r from-violet-600 via-indigo-600 to-rose-500 hover:from-violet-500 hover:to-rose-400 text-white rounded-xl flex items-center gap-2 transition-all shadow-md hover:shadow-violet-500/25 focus:outline-none hover:scale-102"
-                >
-                  <Code className="w-4 h-4" />
-                  Explore Projects ({projectsData.length})
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <Link
-                  href="/resume"
-                  className="px-5 py-3.5 bg-[var(--bg-surface)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-main)] hover:border-[var(--border-hover)] text-[var(--text-heading)] rounded-xl flex items-center gap-2 transition-all focus:outline-none shadow-xs"
-                >
-                  <FileText className="w-4 h-4 text-[var(--accent-rose)]" />
-                  View Resume
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="px-5 py-3.5 bg-[var(--bg-surface)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-main)] hover:border-[var(--accent-rose)] text-[var(--text-heading)] hover:text-[var(--accent-rose)] rounded-xl flex items-center gap-2 transition-all focus:outline-none shadow-xs"
-                >
-                  <Send className="w-4 h-4" />
-                  Contact JC
-                </Link>
-              </div>
-
-              {/* Social Channels */}
-              <div className="pt-2 flex items-center gap-5 text-xs text-[var(--text-body)] font-medium">
-                <span className="text-[var(--text-muted)] font-mono text-[10px] tracking-wider uppercase font-bold">CONNECT:</span>
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--accent-violet)] flex items-center gap-1.5 transition-colors font-semibold"
-                >
-                  <GithubIcon className="w-4 h-4 text-[var(--accent-violet)]" />
-                  GitHub
-                </a>
-                <span className="text-[var(--border-main)]">•</span>
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--accent-rose)] flex items-center gap-1.5 transition-colors font-semibold"
-                >
-                  <LinkedinIcon className="w-4 h-4 text-[var(--accent-rose)]" />
-                  LinkedIn
-                </a>
-                <span className="text-[var(--border-main)]">•</span>
-                <span className="text-[var(--text-muted)] font-mono text-[11px]">
-                  jccamacho119@gmail.com
-                </span>
-              </div>
+        <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 relative z-10">
+          {/* Left Vertical Editorial Motto Strip + Square Hanko Seal */}
+          <div className="hidden lg:flex lg:col-span-1 flex-col items-center justify-between py-12 border-r border-[var(--border-main)]">
+            <div className="vertical-motto font-mono text-[11px] tracking-[0.2em] text-[var(--accent-magenta)] neon-magenta">
+              未来を創る // マニラ
             </div>
-
-            {/* Right Hero Column: Portrait */}
-            <div className="lg:col-span-5">
-              <PortraitHeroCard />
+            <div
+              className="w-px h-28"
+              style={{
+                background: 'linear-gradient(to bottom, var(--accent-magenta), var(--accent-cyan))',
+              }}
+            />
+            <div className="w-9 h-9 border-2 border-[var(--accent-magenta)] flex items-center justify-center font-mono text-[11px] font-bold text-[var(--accent-magenta)] bg-[var(--bg-main)]/70">
+              JC
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* B. CORE VALUE PROPOSITION METRICS (Spotlight Cards with Cursor Glow) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <SpotlightCard className="p-6 rounded-2xl space-y-3" spotlightColor="rgba(168, 85, 247, 0.15)">
-            <div className="w-11 h-11 bg-violet-500/10 text-[var(--accent-violet)] flex items-center justify-center rounded-xl">
-              <Cpu className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-[var(--text-heading)]">Embedded Systems</h3>
-            <p className="text-xs text-[var(--text-body)] leading-relaxed">Raspberry Pi 4, Arduino, SPI/I2C/UART sensors, LiDAR, gas shutoff solenoids &amp; serial buses.</p>
-          </SpotlightCard>
-
-          <SpotlightCard className="p-6 rounded-2xl space-y-3" spotlightColor="rgba(251, 113, 133, 0.15)">
-            <div className="w-11 h-11 bg-rose-500/10 text-[var(--accent-rose)] flex items-center justify-center rounded-xl">
-              <Activity className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-[var(--text-heading)]">Vision AI &amp; ML</h3>
-            <p className="text-xs text-[var(--text-body)] leading-relaxed">OpenCV image processing, color space ROI segmentation, TensorFlow Lite models &amp; CNN inference.</p>
-          </SpotlightCard>
-
-          <SpotlightCard className="p-6 rounded-2xl space-y-3" spotlightColor="rgba(251, 191, 36, 0.15)">
-            <div className="w-11 h-11 bg-amber-500/10 text-amber-500 flex items-center justify-center rounded-xl">
-              <Award className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-[var(--text-heading)]">Award Research</h3>
-            <p className="text-xs text-[var(--text-body)] leading-relaxed">2nd Place at regional Central Luzon Health Research Forum 2024 for capstone research presentation.</p>
-          </SpotlightCard>
-
-          <SpotlightCard className="p-6 rounded-2xl space-y-3" spotlightColor="rgba(52, 211, 153, 0.15)">
-            <div className="w-11 h-11 bg-emerald-500/10 text-emerald-500 flex items-center justify-center rounded-xl">
-              <Code className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-[var(--text-heading)]">Full-Stack Solutions</h3>
-            <p className="text-xs text-[var(--text-body)] leading-relaxed">Next.js platforms, relational SQL databases, IoT monitoring dashboards &amp; enterprise applications.</p>
-          </SpotlightCard>
-        </div>
-      </section>
-
-      {/* C. THE HARDWARE-TO-SOFTWARE ARCHITECTURE BRIDGE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SystemsArchitectureBridge />
-      </section>
-
-      {/* D. INTERACTIVE RASPBERRY PI 4 PINOUT EXPLORER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <HardwarePinoutExplorer />
-      </section>
-
-      {/* E. FEATURED CASE STUDIES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-main)] pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[var(--accent-violet)] font-mono text-xs font-bold uppercase tracking-wider">
-              <Zap className="w-4 h-4 text-[var(--accent-rose)]" />
-              <span>SELECTED CASE STUDIES</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-heading)] tracking-tight">
-              Featured Engineering Projects
-            </h2>
-          </div>
-          <Link
-            href="/projects"
-            className="text-xs text-[var(--accent-violet)] hover:text-[var(--accent-rose)] font-bold flex items-center gap-1.5 transition-colors"
-          >
-            View All Projects ({projectsData.length})
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project) => (
-            <AnimatedProjectCard key={project.id} project={project} featured={true} />
-          ))}
-        </div>
-      </section>
-
-      {/* F. RESEARCH AWARD SHOWCASE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SpotlightCard className="border-2 border-[var(--accent-rose)]/40 p-8 sm:p-10 rounded-3xl shadow-xl" spotlightColor="rgba(244, 63, 94, 0.15)">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--badge-bg)] border border-[var(--accent-rose)]/30 text-[var(--accent-rose)] font-mono text-xs font-bold rounded-lg">
-                <Award className="w-4 h-4" />
-                <span>REGIONAL RESEARCH EXCELLENCE AWARD</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-heading)] tracking-tight">
-                2nd Place — Central Luzon Health Research Forum
-              </h2>
-
-              <p className="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed font-normal">
-                Awarded 2nd Place for capstone research project <strong className="text-[var(--text-heading)]">aNAILytics</strong>: Fingernail Analysis for Non-Invasive Pre-Diagnosis Research. Evaluated computer vision pallor extraction and machine learning models for non-invasive health screening support.
-              </p>
-
-              <div className="flex items-center gap-4 text-xs font-mono text-[var(--text-heading)]">
-                <span className="text-[var(--accent-rose)] font-bold">Organizer: CLHRDC</span>
-                <span>•</span>
-                <span className="text-[var(--accent-violet)] font-bold">Category: Research Presentation</span>
-                <span>•</span>
-                <span className="text-emerald-500 font-bold">Status: Published Research</span>
-              </div>
+          {/* Main Hero Typography & Stage Strip */}
+          <div className="lg:col-span-7 px-5 sm:px-8 lg:px-12 py-16 lg:py-20 flex flex-col justify-center">
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-6 text-[var(--accent-cyan)] neon-cyan">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
+                SYS.01 // BSCpE
+              </span>
+              <span className="text-[var(--text-muted)]">PAMPANGA, PH</span>
+              <span className="text-[var(--accent-magenta)] font-bold">CH.96</span>
             </div>
 
-            <div className="lg:col-span-4 flex justify-center">
+            <h1 className="font-display text-4xl sm:text-6xl xl:text-[64px] font-bold leading-[1.01] tracking-tight text-[var(--text-heading)]">
+              From hardware
+              <br />
+              circuits to{' '}
+              <span className="text-[var(--accent-magenta)] neon-magenta">
+                real
+                <br />
+                intelligent
+              </span>{' '}
+              apps.
+            </h1>
+
+            <p className="mt-6 text-sm sm:text-base text-[var(--text-body)] max-w-xl leading-relaxed font-serif-ed">
+              Jhosua Carl Camacho — Computer Engineer blending embedded systems, computer vision, editorial layout, and full-stack software into crisp, intentional builds.
+            </p>
+
+            {/* Sharp 0px Action Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/projects/anailytics"
-                className="w-full py-4 px-6 bg-gradient-to-r from-violet-600 to-rose-500 hover:from-violet-500 hover:to-rose-400 text-white text-xs font-bold rounded-2xl text-center transition-all flex items-center justify-center gap-2 hover:scale-102 shadow-md"
+                href="/projects"
+                className="px-6 py-3.5 bg-[var(--accent-magenta)] hover:bg-[var(--accent-magenta-deep)] text-[#F3EFFA] font-mono text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center gap-3 transition-all hover:-translate-y-0.5"
               >
-                Read aNAILytics Case Study
-                <ArrowRight className="w-4 h-4" />
+                <span>Explore Projects ({publishedProjects.length})</span>
+                <span className="w-5 h-5 rounded-full border border-white/75 flex items-center justify-center">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </Link>
+
+              <Link
+                href="/resume"
+                className="px-6 py-3.5 border border-[var(--accent-cyan)] text-[var(--accent-cyan)] hover:bg-[var(--accent-cyan)] hover:text-[#07060C] font-mono text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center gap-2.5 transition-colors bg-[var(--bg-main)]/55"
+              >
+                <span>View Resume</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* Bottom 3-Column Stage Preview Strip (matching reference screenshot) */}
+            <div className="mt-12 pt-5 border-t border-[var(--border-main)] grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-2xl">
+              <Link href="/projects/anailytics" className="group space-y-1">
+                <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-magenta)] uppercase">
+                  Stage 01
+                </div>
+                <div className="font-serif-ed text-sm text-[var(--text-heading)] group-hover:text-[var(--accent-magenta)] transition-colors">
+                  aNAILytics · 98% AI
+                </div>
+              </Link>
+              <Link href="/projects/navguino-rover" className="group space-y-1">
+                <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-cyan)] uppercase">
+                  Stage 02
+                </div>
+                <div className="font-serif-ed text-sm text-[var(--text-heading)] group-hover:text-[var(--accent-cyan)] transition-colors">
+                  Robotics &amp; Embedded
+                </div>
+              </Link>
+              <Link href="/projects/editorial-layout-portfolio" className="group space-y-1">
+                <div className="font-mono text-[10px] font-bold tracking-[0.14em] text-[var(--accent-amber)] uppercase">
+                  Stage 03
+                </div>
+                <div className="font-serif-ed text-sm text-[var(--text-heading)] group-hover:text-[var(--accent-amber)] transition-colors">
+                  Web &amp; Editorial Craft
+                </div>
               </Link>
             </div>
           </div>
-        </SpotlightCard>
-      </section>
 
-      {/* G. TECHNICAL EXPERTISE MATRIX */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
-        <div className="border-b border-[var(--border-main)] pb-5 space-y-1">
-          <div className="flex items-center gap-2 text-[var(--accent-rose)] font-mono text-xs font-bold uppercase tracking-wider">
-            <Wrench className="w-4 h-4" />
-            <span>TECHNICAL DOMAINS</span>
+          {/* Right Vertical Neon Plaque (Neo Mirai homage) */}
+          <div className="hidden lg:flex lg:col-span-4 items-start justify-end p-8 pointer-events-none">
+            <div className="flex flex-col items-center gap-3 px-3 py-4 border border-[var(--accent-magenta)]/70 bg-[var(--bg-main)]/75 backdrop-blur-sm">
+              <div className="w-8 h-8 rounded-full border border-[var(--accent-cyan)]" />
+              <div className="vertical-motto font-mono text-[10px] tracking-[0.18em] text-[var(--accent-magenta)] uppercase">
+                ネオン · 工学
+              </div>
+            </div>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-heading)] tracking-tight">
-            Engineering Competencies
-          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategoriesData.map((group) => (
-            <SpotlightCard
-              key={group.category}
-              className="p-6 rounded-2xl space-y-4"
-              spotlightColor="rgba(168, 85, 247, 0.12)"
-            >
-              <h3 className="text-base font-bold text-[var(--accent-violet)] flex items-center gap-2 border-b border-[var(--border-main)] pb-3">
-                <Cpu className="w-4 h-4 text-[var(--accent-rose)]" />
-                {group.category}
-              </h3>
-              <p className="text-xs text-[var(--text-body)] leading-relaxed">{group.description}</p>
-              <ul className="space-y-2 pt-1 text-xs">
-                {group.skills.map((s) => (
-                  <li key={s.name} className="flex items-start justify-between text-[var(--text-heading)] gap-2">
-                    <span className="flex items-center gap-2 font-semibold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-rose)]" />
-                      {s.name}
-                    </span>
-                    {s.level && (
-                      <span className="text-[10px] text-[var(--text-muted)] bg-[var(--badge-bg)] border border-[var(--border-main)] px-2 py-0.5 rounded-md font-mono">
-                        {s.level}
-                      </span>
-                    )}
+        {/* Centered Circular Anchor Node Straddling Bottom Border */}
+        <a
+          href="#projects"
+          aria-label="Jump to projects"
+          className="absolute left-1/2 bottom-4 -translate-x-1/2 z-20 w-8 h-8 rounded-full bg-[var(--text-heading)] text-[var(--bg-main)] flex items-center justify-center hover:scale-110 transition-transform"
+        >
+          <ArrowDown className="w-4 h-4 stroke-[2.5]" />
+        </a>
+      </section>
+
+      {/* ================================================================= */}
+      {/* B. JOURNEY TIMELINE SPLIT + AWARD HIGHLIGHT (Neo Mirai Agenda)     */}
+      {/* ================================================================= */}
+      <section id="journey" className="border-b border-[var(--border-main)]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Deep Panel with Overlapping Solar Halo */}
+          <div className="lg:col-span-5 relative overflow-hidden p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-[var(--border-main)] bg-[var(--bg-main)]">
+            <div
+              className="absolute -right-24 -top-20 w-64 h-64 rounded-full pointer-events-none opacity-60"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255,46,136,0.34), rgba(124,58,237,0.14) 55%, transparent 72%)',
+              }}
+            />
+            <div className="relative z-10">
+              <div className="font-display text-4xl sm:text-5xl font-light uppercase tracking-wider text-[var(--accent-cyan)] neon-cyan">
+                Journey
+              </div>
+              <p className="text-sm text-[var(--text-body)] mt-2 font-serif-ed">
+                From newsprint grids to embedded AI systems
+              </p>
+
+              <ol className="mt-9 space-y-7 relative border-l border-[var(--accent-cyan)]/40 pl-6 ml-2">
+                {experienceData.map((exp, i) => (
+                  <li key={exp.id} className="relative">
+                    <span
+                      className={`absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full border-2 ${
+                        i === experienceData.length - 1
+                          ? 'bg-[var(--accent-magenta)] border-[var(--text-heading)]'
+                          : 'bg-[var(--bg-main)] border-[var(--accent-cyan)]'
+                      }`}
+                    />
+                    <div className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[var(--accent-magenta)]">
+                      Phase {String(i + 1).padStart(2, '0')} · {exp.timeframe}
+                    </div>
+                    <div className="font-serif-ed text-lg text-[var(--text-heading)] mt-0.5 leading-snug">
+                      {exp.organization}
+                    </div>
+                    <p className="text-xs text-[var(--text-body)] mt-1 leading-relaxed">
+                      {exp.role}
+                    </p>
                   </li>
                 ))}
-              </ul>
-            </SpotlightCard>
-          ))}
+              </ol>
+
+              <Link
+                href="/experience"
+                className="mt-9 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent-cyan)] hover:text-[var(--accent-magenta)] transition-colors"
+              >
+                <span>View Full History</span>
+                <span className="w-6 h-6 rounded-full border border-current flex items-center justify-center">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Award Recognition Panel */}
+          <div className="lg:col-span-7 p-8 sm:p-12 bg-[var(--bg-surface)] flex flex-col justify-between gap-8">
+            <div className="flex items-start justify-between gap-5">
+              <div className="space-y-2">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-magenta)]">
+                  {featuredAward?.organizer || 'CLHRDC'} · {featuredAward?.year || '2026'}
+                </div>
+                <h2 className="font-serif-ed text-2xl sm:text-4xl text-[var(--text-heading)] leading-tight">
+                  aNAILytics — {featuredAward?.position || '2nd Place'}, {featuredAward?.event || 'Central Luzon Health Research Forum'}
+                </h2>
+              </div>
+
+              <div className="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[var(--accent-cyan)] flex flex-col items-center justify-center font-mono font-bold text-[var(--accent-cyan)]">
+                <span className="text-sm sm:text-base leading-none">2ND</span>
+                <span className="text-[9px] tracking-[0.12em] mt-1">PLACE</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-[var(--border-main)]">
+              <div>
+                <div className="font-display text-4xl font-bold text-[var(--accent-magenta)] neon-magenta">98%</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)] mt-1">Model Accuracy</div>
+              </div>
+              <div>
+                <div className="font-display text-4xl font-bold text-[var(--accent-cyan)] neon-cyan">10,665</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)] mt-1">Clinical Images</div>
+              </div>
+              <div>
+                <div className="font-display text-4xl font-bold text-[var(--text-heading)]">5.00/5</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)] mt-1">ISO Design Score</div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+              <p className="text-sm text-[var(--text-body)] max-w-xl leading-relaxed">
+                Non-invasive desktop kiosk combining a Raspberry Pi 5, Sony IMX708 autofocus camera, ATmega328P 32kHz PWM LED arrays, and EfficientNetB0 CNN for Iron Deficiency Anemia, CKD, and Vitamin B12 pre-diagnosis.
+              </p>
+              <Link
+                href="/projects/anailytics"
+                className="shrink-0 inline-flex items-center gap-2.5 px-5 py-3 bg-[var(--accent-magenta)] hover:bg-[var(--accent-magenta-deep)] text-[#F3EFFA] font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors"
+              >
+                <span>Case Study</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* H. EXPERIENCE HIGHLIGHT */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-main)] pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[var(--accent-violet)] font-mono text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4" />
-              <span>CAREER BACKGROUND</span>
+      {/* ================================================================= */}
+      {/* C. PICK YOUR STAGE — Filterable Real Projects Grid                 */}
+      {/* ================================================================= */}
+      <section id="projects" className="border-b border-[var(--border-main)] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CyberStageProjects projects={publishedProjects} />
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* D. MANIFESTO SPLIT PANEL (Neo Mirai Signature Block)               */}
+      {/* ================================================================= */}
+      <section id="manifesto" className="border-b border-[var(--border-main)]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2">
+          <div className="manifesto-panel p-10 sm:p-16 flex flex-col justify-between min-h-[340px] text-[#F3EFFA]">
+            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] opacity-90">
+              Manifesto // 00
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-heading)] tracking-tight">
-              Work Experience
-            </h2>
+            <blockquote className="font-serif-ed text-3xl sm:text-4xl lg:text-5xl leading-[1.12] my-8">
+              Layout is engineering for the eye — from newsprint to firmware.
+            </blockquote>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F3EFFA] hover:opacity-85 transition-opacity"
+            >
+              <span>Read Full Story</span>
+              <span className="w-6 h-6 rounded-full border border-white/80 flex items-center justify-center">
+                <ArrowRight className="w-3 h-3" />
+              </span>
+            </Link>
           </div>
+
+          <div className="p-10 sm:p-16 bg-[var(--bg-surface)] flex flex-col justify-center space-y-6">
+            {personalInfo.philosophyText?.map((line, idx) => (
+              <div
+                key={idx}
+                className={`flex items-start gap-4 ${
+                  idx < (personalInfo.philosophyText?.length || 0) - 1
+                    ? 'border-b border-[var(--border-main)] pb-6'
+                    : ''
+                }`}
+              >
+                <span
+                  className="font-mono text-xs font-bold mt-1 shrink-0"
+                  style={{
+                    color:
+                      idx === 0
+                        ? 'var(--accent-cyan)'
+                        : idx === 1
+                        ? 'var(--accent-magenta)'
+                        : 'var(--accent-amber)',
+                  }}
+                >
+                  0{idx + 1}
+                </span>
+                <p className="font-serif-ed text-base sm:text-lg text-[var(--text-heading)] leading-relaxed">
+                  {line.replace(/^\d+\.\s*/, '')}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* E. CAPABILITIES 4-COLUMN STRIP + CIRCULAR GET-IN-TOUCH SEAL        */}
+      {/* ================================================================= */}
+      <section id="capabilities" className="border-b border-[var(--border-main)]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-9 p-8 sm:p-12 bg-[var(--bg-main)]">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-[var(--text-heading)]">
+                Capabilities
+              </h2>
+              <Link
+                href="/skills"
+                className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent-cyan)] hover:text-[var(--accent-magenta)] transition-colors"
+              >
+                Full Matrix →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 border-t border-[var(--border-main)] pt-6">
+              <div className="pb-6 md:pb-0 md:pr-5 md:border-r border-[var(--border-main)] space-y-2">
+                <div className="w-3 h-3 rounded-full border-2 border-[var(--accent-magenta)] mb-3" />
+                <div className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--text-heading)]">
+                  Embedded
+                </div>
+                <div className="font-serif-ed text-lg text-[var(--accent-magenta)]">RPi 5 · AVR</div>
+                <p className="text-xs text-[var(--text-body)] leading-relaxed">
+                  Arduino, 32kHz PWM, LiDAR, Sensors, Custom PCB
+                </p>
+              </div>
+
+              <div className="py-6 md:py-0 md:px-5 md:border-r border-[var(--border-main)] space-y-2">
+                <div className="w-3 h-3 rounded-full border-2 border-[var(--accent-cyan)] mb-3" />
+                <div className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--text-heading)]">
+                  Vision AI
+                </div>
+                <div className="font-serif-ed text-lg text-[var(--accent-cyan)]">Edge CNN</div>
+                <p className="text-xs text-[var(--text-body)] leading-relaxed">
+                  OpenCV, TensorFlow, EfficientNetB0, DSP
+                </p>
+              </div>
+
+              <div className="py-6 md:py-0 md:px-5 md:border-r border-[var(--border-main)] space-y-2">
+                <div className="w-3 h-3 rounded-full border-2 border-[var(--accent-indigo)] mb-3" />
+                <div className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--text-heading)]">
+                  Full-Stack
+                </div>
+                <div className="font-serif-ed text-lg text-[var(--text-heading)]">Next · SQL</div>
+                <p className="text-xs text-[var(--text-body)] leading-relaxed">
+                  React, TypeScript, Python, PHP, MySQL
+                </p>
+              </div>
+
+              <div className="pt-6 md:pt-0 md:pl-5 space-y-2">
+                <div className="w-3 h-3 rounded-full border-2 border-[var(--accent-amber)] mb-3" />
+                <div className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--text-heading)]">
+                  Editorial
+                </div>
+                <div className="font-serif-ed text-lg text-[var(--accent-amber)]">Print &amp; VA</div>
+                <p className="text-xs text-[var(--text-body)] leading-relaxed">
+                  InDesign, Photoshop, Premiere, Canva, Support
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Circular Seal Contact CTA */}
           <Link
-            href="/experience"
-            className="text-xs text-[var(--accent-violet)] hover:text-[var(--accent-rose)] font-bold flex items-center gap-1.5 transition-colors"
+            href="/contact"
+            className="lg:col-span-3 p-10 flex flex-col items-center justify-center text-center gap-4 text-[#F3EFFA] transition-opacity hover:opacity-95"
+            style={{
+              background: 'linear-gradient(155deg, var(--accent-magenta), #6D104B)',
+            }}
           >
-            Full Work History
-            <ArrowRight className="w-4 h-4" />
+            <div className="w-36 h-36 rounded-full border-2 border-[var(--accent-cyan)] flex flex-col items-center justify-center gap-2 p-4">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] leading-snug">
+                Get In Touch
+              </span>
+              <span className="w-7 h-7 rounded-full border border-white/80 flex items-center justify-center">
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+            <div className="font-mono text-[11px] opacity-90">{personalInfo.email}</div>
           </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {experienceData.map((exp) => (
-            <SpotlightCard
-              key={exp.id}
-              className="p-6 sm:p-8 rounded-2xl space-y-4"
-              spotlightColor="rgba(56, 189, 248, 0.12)"
-            >
-              <div className="flex items-start justify-between gap-2 border-b border-[var(--border-main)] pb-4">
-                <div>
-                  <h3 className="text-lg font-bold text-[var(--text-heading)]">{exp.role}</h3>
-                  <p className="text-xs text-[var(--accent-violet)] font-semibold">{exp.organization}</p>
-                </div>
-                <span className="px-3 py-1 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[var(--accent-rose)] font-mono text-[11px] rounded-lg font-bold">
-                  {exp.timeframe}
-                </span>
-              </div>
-
-              <p className="text-xs text-[var(--text-body)] leading-relaxed">{exp.summary}</p>
-
-              <div className="space-y-2">
-                <span className="text-[11px] text-[var(--accent-rose)] font-bold uppercase tracking-wider">Key Impact:</span>
-                <ul className="space-y-1.5 text-xs text-[var(--text-heading)]">
-                  {exp.responsibilities.slice(0, 3).map((r, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="text-[var(--accent-violet)] font-bold">•</span>
-                      <span>{r}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {exp.toolsAndTech.map((tool) => (
-                  <span
-                    key={tool}
-                    className="px-2.5 py-1 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[var(--text-body)] text-[11px] rounded-md font-medium"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </SpotlightCard>
-          ))}
-        </div>
-      </section>
-
-      {/* I. CONTACT CTA SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SpotlightCard className="p-10 sm:p-14 rounded-3xl text-center space-y-6 shadow-2xl relative overflow-hidden border border-[var(--border-main)]" spotlightColor="rgba(168, 85, 247, 0.15)">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[var(--accent-violet)] font-mono text-xs font-bold rounded-full">
-            <Send className="w-3.5 h-3.5" />
-            <span>LET'S CONNECT</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--text-heading)] max-w-3xl mx-auto tracking-tight">
-            Have a technical engineering role or project in mind?
-          </h2>
-
-          <p className="text-sm sm:text-base text-[var(--text-body)] max-w-xl mx-auto leading-relaxed">
-            Available for Computer Engineering positions, embedded robotics systems, computer vision research, and full-stack software development.
-          </p>
-
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
-            <Link
-              href="/contact"
-              className="px-6 py-3.5 bg-gradient-to-r from-violet-600 to-rose-500 hover:from-violet-500 hover:to-rose-400 text-white rounded-xl flex items-center gap-2 transition-all hover:scale-102 focus:outline-none shadow-md"
-            >
-              <Send className="w-4 h-4" />
-              Send a Message
-            </Link>
-
-            <Link
-              href="/projects"
-              className="px-6 py-3.5 bg-[var(--bg-surface)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-main)] hover:border-[var(--border-hover)] text-[var(--text-heading)] rounded-xl flex items-center gap-2 transition-all hover:scale-102 focus:outline-none shadow-xs"
-            >
-              <Code className="w-4 h-4 text-[var(--accent-violet)]" />
-              Browse Projects
-            </Link>
-
-            <Link
-              href="/resume"
-              className="px-6 py-3.5 bg-[var(--bg-surface)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-main)] hover:border-[var(--accent-rose)] text-[var(--accent-rose)] rounded-xl flex items-center gap-2 transition-all hover:scale-102 focus:outline-none shadow-xs"
-            >
-              <FileText className="w-4 h-4" />
-              View Resume
-            </Link>
-          </div>
-        </SpotlightCard>
       </section>
     </div>
   );
