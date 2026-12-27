@@ -132,7 +132,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Utility Controls & Sharp 0px Contact CTA */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <button
               onClick={toggleTheme}
               className="w-8 h-8 border border-[var(--border-main)] hover:border-[var(--accent-magenta)] bg-[var(--bg-surface)] text-[var(--text-heading)] flex items-center justify-center transition-colors cursor-pointer"
@@ -174,7 +174,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={toggleTheme}
               className="w-9 h-9 border border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-heading)] flex items-center justify-center"
@@ -203,7 +203,7 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[var(--bg-main)] border-b border-[var(--border-main)] px-4 pt-3 pb-6 space-y-1">
+          <div className="lg:hidden bg-[var(--bg-main)] border-b border-[var(--border-main)] px-4 pt-3 pb-6 space-y-1">
             {allNavLinks.map((link) => {
               const isActive =
                 link.href === '/'
