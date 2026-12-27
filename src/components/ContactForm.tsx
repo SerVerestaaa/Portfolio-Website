@@ -133,7 +133,7 @@ export default function ContactForm() {
               type="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              placeholder="e.g. LigayaTechSolutions@gmail.com"
+              placeholder="e.g. you@example.com"
               className={`w-full px-4 py-2.5 bg-[var(--bg-card)] border ${
                 errors.email ? 'border-rose-500' : 'border-[var(--border-main)] focus:border-[var(--accent-violet)]'
               } rounded-xl text-[var(--text-heading)] focus:outline-none`}
@@ -151,7 +151,7 @@ export default function ContactForm() {
               type="text"
               value={formData.organization}
               onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-              placeholder="e.g. Ligaya Technology Solutions"
+              placeholder="e.g. Your Company or Team"
               className="w-full px-4 py-2.5 bg-[var(--bg-card)] border border-[var(--border-main)] focus:border-[var(--accent-violet)] rounded-xl text-[var(--text-heading)] focus:outline-none"
             />
           </div>

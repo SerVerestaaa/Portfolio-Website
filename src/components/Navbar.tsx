@@ -1,25 +1,22 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Terminal,
   Menu,
   X,
-  Code,
-  Briefcase,
-  Cpu,
-  User,
-  BookOpen,
-  FileText,
-  Send,
+  ArrowRight,
   Sun,
-  Moon,
-  GraduationCap
+  Moon
 } from 'lucide-react';
 import TerminalOverlay from './TerminalOverlay';
 import { useTheme } from './ThemeProvider';
+
+const subscribeToHydration = () => () => {};
+const getHydratedSnapshot = () => true;
+const getServerHydratedSnapshot = () => false;
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -27,12 +24,16 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeToHydration,
+    getHydratedSnapshot,
+    getServerHydratedSnapshot,
+  );
+  const displayedTheme = mounted ? theme : 'dark';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 18);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -47,135 +48,144 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Primary desktop nav links (clean & curated)
   const primaryLinks = [
-    { href: '/projects', label: 'Projects', icon: Code },
-    { href: '/experience', label: 'Experience', icon: Briefcase },
-    { href: '/skills', label: 'Skills', icon: Cpu },
-    { href: '/about', label: 'About', icon: User },
-    { href: '/notes', label: 'Notes', icon: BookOpen },
+    { href: '/', label: 'Home' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/experience', label: 'Experience' },
+    { href: '/skills', label: 'Skills' },
+    { href: '/about', label: 'About' },
+    { href: '/notes', label: 'Notes' },
   ];
 
-  // All links for mobile navigation drawer
   const allNavLinks = [
-    { href: '/', label: 'Overview', icon: Cpu },
-    { href: '/projects', label: 'Projects & Case Studies', icon: Code },
-    { href: '/experience', label: 'Experience', icon: Briefcase },
-    { href: '/skills', label: 'Technical Skills', icon: Cpu },
-    { href: '/education', label: 'Education & Degree', icon: GraduationCap },
-    { href: '/about', label: 'About JC', icon: User },
-    { href: '/notes', label: 'Engineering Notes', icon: BookOpen },
-    { href: '/resume', label: 'Resume', icon: FileText },
-    { href: '/contact', label: 'Contact', icon: Send },
+    { href: '/', label: 'Overview' },
+    { href: '/projects', label: 'Projects & Case Studies' },
+    { href: '/experience', label: 'Experience' },
+    { href: '/skills', label: 'Technical Skills' },
+    { href: '/education', label: 'Education & Research' },
+    { href: '/about', label: 'About JC' },
+    { href: '/notes', label: 'Engineering Notes' },
+    { href: '/resume', label: 'Resume' },
+    { href: '/contact', label: 'Contact' },
   ];
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 h-16 transition-all duration-200 border-b ${
           scrolled
-            ? 'bg-[var(--bg-surface)]/90 backdrop-blur-md border-b border-[var(--border-main)] py-2.5 shadow-sm'
-            : 'bg-transparent py-4'
+            ? 'bg-[var(--bg-main)]/95 backdrop-blur-md border-[var(--border-main)]'
+            : 'bg-[var(--bg-main)]/75 backdrop-blur-sm border-[var(--border-subtle)]'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Studio Brand Monogram */}
+        <div className="max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          {/* Circular Neo Mirai × Cyberpunk Brand Mark */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-3 shrink-0 group focus:outline-none"
             aria-label="JC Camacho Homepage"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 via-indigo-600 to-rose-500 flex items-center justify-center font-bold text-white text-xs shadow-md group-hover:scale-105 transition-transform">
-              JC
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-extrabold tracking-tight text-[var(--text-heading)] group-hover:text-[var(--accent-violet)] transition-colors leading-snug">
-                JC CAMACHO
+            <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" className="shrink-0">
+              <circle cx="18" cy="18" r="16" fill="var(--bg-surface)" stroke="var(--accent-magenta)" strokeWidth="1.5" />
+              <path d="M18 2 A16 16 0 0 1 34 18 L18 18 Z" fill="var(--accent-magenta)" />
+              <path d="M18 18 L34 18 A16 16 0 0 1 18 34 Z" fill="var(--accent-cyan)" opacity="0.88" />
+              <circle cx="18" cy="18" r="3" fill="var(--bg-main)" />
+            </svg>
+            <div className="flex flex-col leading-none">
+              <span className="font-mono text-xs font-bold tracking-[0.14em] text-[var(--text-heading)] uppercase">
+                JC <span className="text-[var(--accent-magenta)]">CAMACHO</span>
               </span>
-              <span className="text-[10px] text-[var(--accent-rose)] font-semibold tracking-wider uppercase leading-none">
-                Computer Engineer · BSCpE
+              <span className="font-mono text-[10px] tracking-[0.1em] text-[var(--text-muted)] uppercase mt-1">
+                エンジニア // 01
               </span>
             </div>
           </Link>
 
-          {/* Desktop Floating Navigation Pills */}
-          <nav className="hidden md:flex items-center gap-1 bg-[var(--badge-bg)] border border-[var(--border-main)] p-1 rounded-2xl backdrop-blur-sm" aria-label="Main Navigation">
+          {/* Center Nav with Circular Active Dot (Neo Mirai Signature) */}
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
             {primaryLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+              const isActive =
+                link.href === '/'
+                  ? pathname === '/'
+                  : pathname === link.href || pathname.startsWith(link.href + '/');
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative pb-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
                     isActive
-                      ? 'bg-[var(--bg-surface)] text-[var(--accent-violet)] shadow-sm font-bold border border-[var(--border-main)]'
-                      : 'text-[var(--text-body)] hover:text-[var(--text-heading)] hover:bg-[var(--badge-bg)]'
+                      ? 'text-[var(--text-heading)] font-bold'
+                      : 'text-[var(--text-body)] hover:text-[var(--text-heading)]'
                   }`}
                 >
-                  <link.icon className="w-3.5 h-3.5 opacity-70" />
                   {link.label}
+                  <span
+                    className={`absolute left-1/2 -bottom-0.5 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[var(--accent-magenta)] transition-transform duration-200 ${
+                      isActive ? 'scale-100' : 'scale-0'
+                    }`}
+                    aria-hidden="true"
+                  />
                 </Link>
               );
             })}
           </nav>
 
-          {/* Action Tools & CTAs */}
-          <div className="hidden md:flex items-center gap-2.5">
-            {/* Theme Switcher Toggle */}
+          {/* Right Utility Controls & Sharp 0px Contact CTA */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <button
               onClick={toggleTheme}
-              className="p-2 bg-[var(--bg-surface)] hover:bg-[var(--bg-card-hover)] text-[var(--text-heading)] rounded-xl transition-all focus:outline-none flex items-center justify-center border border-[var(--border-main)] shadow-xs"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+              className="w-8 h-8 border border-[var(--border-main)] hover:border-[var(--accent-magenta)] bg-[var(--bg-surface)] text-[var(--text-heading)] flex items-center justify-center transition-colors cursor-pointer"
+              title={`Switch to ${displayedTheme === 'dark' ? 'Neo Mirai Paper' : '90s Cyberpunk'} mode`}
               aria-label="Toggle Theme"
             >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400 hover:rotate-45 transition-transform" />
+              {displayedTheme === 'dark' ? (
+                <Sun className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
               ) : (
-                <Moon className="w-4 h-4 text-violet-700 hover:-rotate-12 transition-transform" />
+                <Moon className="w-3.5 h-3.5 text-[var(--text-heading)]" />
               )}
             </button>
 
-            {/* CLI Modal Button */}
             <button
               onClick={() => setTerminalOpen(true)}
-              className="px-2.5 py-1.5 bg-[var(--bg-surface)] hover:bg-[var(--bg-card-hover)] text-[var(--text-heading)] font-mono text-xs flex items-center gap-1.5 rounded-xl border border-[var(--border-main)] transition-all focus:outline-none shadow-xs"
-              title="Open CLI Terminal (Shortcut: ~)"
+              className="h-8 px-2.5 border border-[var(--border-main)] hover:border-[var(--accent-cyan)] bg-[var(--bg-surface)] text-[var(--accent-cyan)] font-mono text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Open CLI Terminal (~)"
             >
-              <Terminal className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
-              <kbd className="px-1.5 py-0.5 bg-[var(--badge-bg)] border border-[var(--border-main)] text-[10px] text-[var(--text-muted)] rounded font-mono">~</kbd>
+              <Terminal className="w-3.5 h-3.5" />
+              <span>~</span>
             </button>
 
-            {/* Resume Link */}
             <Link
               href="/resume"
-              className="px-3 py-1.5 text-xs font-semibold text-[var(--text-body)] hover:text-[var(--text-heading)] rounded-xl transition-colors"
+              className="h-8 px-3 border border-[var(--border-main)] hover:border-[var(--text-heading)] text-[var(--text-heading)] font-mono text-[11px] uppercase tracking-[0.1em] flex items-center transition-colors"
             >
               Resume
             </Link>
 
-            {/* Contact CTA */}
             <Link
               href="/contact"
-              className="px-3.5 py-1.5 bg-gradient-to-r from-violet-600 to-rose-500 hover:from-violet-500 hover:to-rose-400 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm hover:shadow-md transition-all focus:outline-none hover:scale-102"
+              className="h-9 px-4 bg-[var(--accent-magenta)] hover:bg-[var(--accent-magenta-deep)] text-[#F3EFFA] font-mono text-[11px] font-bold uppercase tracking-[0.12em] flex items-center gap-2.5 transition-all"
             >
-              <Send className="w-3.5 h-3.5" />
               <span>Contact</span>
+              <span className="w-5 h-5 rounded-full border border-white/75 flex items-center justify-center">
+                <ArrowRight className="w-3 h-3" />
+              </span>
             </Link>
           </div>
 
-          {/* Mobile Actions */}
+          {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden">
             <button
               onClick={toggleTheme}
-              className="p-2 bg-[var(--bg-surface)] text-[var(--text-heading)] border border-[var(--border-main)] rounded-xl flex items-center justify-center"
+              className="w-9 h-9 border border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-heading)] flex items-center justify-center"
               aria-label="Toggle Theme"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-violet-700" />}
+              {displayedTheme === 'dark' ? <Sun className="w-4 h-4 text-[var(--accent-amber)]" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <button
               onClick={() => setTerminalOpen(true)}
-              className="p-2 text-[var(--accent-cyan)] bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-xl flex items-center justify-center"
+              className="w-9 h-9 border border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--accent-cyan)] flex items-center justify-center"
               aria-label="Open CLI Terminal"
             >
               <Terminal className="w-4 h-4" />
@@ -183,43 +193,46 @@ export default function Navbar() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-[var(--text-heading)] bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-xl focus:outline-none"
+              className="w-9 h-9 border border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-heading)] flex items-center justify-center"
               aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-rose-500" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[var(--accent-magenta)]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[var(--bg-surface)] border-b border-[var(--border-main)] px-4 pt-3 pb-6 space-y-1.5 shadow-2xl animate-in slide-in-from-top-2 duration-200">
+          <div className="md:hidden bg-[var(--bg-main)] border-b border-[var(--border-main)] px-4 pt-3 pb-6 space-y-1">
             {allNavLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+              const isActive =
+                link.href === '/'
+                  ? pathname === '/'
+                  : pathname === link.href || pathname.startsWith(link.href + '/');
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2.5 text-xs rounded-xl flex items-center gap-2.5 font-semibold transition-all ${
+                  className={`px-3 py-2.5 font-mono text-xs uppercase tracking-[0.1em] flex items-center justify-between border ${
                     isActive
-                      ? 'bg-[var(--badge-bg)] text-[var(--accent-violet)] font-bold border border-[var(--border-hover)]'
-                      : 'text-[var(--text-body)] hover:text-[var(--text-heading)] hover:bg-[var(--badge-bg)]'
+                      ? 'bg-[var(--bg-surface)] text-[var(--accent-magenta)] border-[var(--accent-magenta)] font-bold'
+                      : 'text-[var(--text-body)] border-transparent hover:border-[var(--border-main)] hover:text-[var(--text-heading)]'
                   }`}
                 >
-                  <link.icon className="w-4 h-4 opacity-75" />
-                  {link.label}
+                  <span>{link.label}</span>
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-magenta)]" />}
                 </Link>
               );
             })}
-            <div className="pt-2 border-t border-[var(--border-main)]">
+            <div className="pt-3">
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 bg-gradient-to-r from-violet-600 to-rose-500 text-white text-xs font-bold rounded-xl text-center flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-3 bg-[var(--accent-magenta)] text-[#F3EFFA] font-mono text-xs font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-2"
               >
-                <Send className="w-3.5 h-3.5" />
-                Contact JC Camacho
+                <span>Contact JC Camacho</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
