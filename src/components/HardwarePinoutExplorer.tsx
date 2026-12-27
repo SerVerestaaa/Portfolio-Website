@@ -30,7 +30,7 @@ export default function HardwarePinoutExplorer() {
       pinNumber: 8,
       gpioName: 'GPIO 14 (UART0_TXD)',
       hardwareDevice: 'High-Speed Serial Debug Port',
-      project: 'Ligaya Tech Systems / RPi',
+      project: 'Embedded Linux / RPi Debug',
       protocol: 'UART Serial (115200 Baud)',
       voltage: '3.3V TTL',
       description: 'Transmits real-time kernel logging, servo telemetry, and machine status packets to the local diagnostic console without network overhead.'

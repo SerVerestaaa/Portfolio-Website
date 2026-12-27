@@ -17,19 +17,32 @@ const resumeOptions: Record<ResumeType, {
   va: {
     label: 'Virtual Assistant',
     title: 'Graphic Design & Remote Support',
-    fileName: personalInfo.resumeFileName,
-    url: personalInfo.resumeUrl,
+    fileName: 'Jhosua_Carl_Camacho_Resume.pdf',
+    url: '/documents/Jhosua_Carl_Camacho_Resume.pdf',
   },
   engineering: {
-    label: 'Computer Engineer',
-    title: 'Computer Engineering & Systems',
-    fileName: 'Jhosua_Carl_Camacho_Computer_Engineering_Resume.pdf',
-    url: '/documents/Jhosua_Carl_Camacho_Computer_Engineering_Resume.pdf',
+    label: 'IT Support / Computer Engineer',
+    title: 'IT Support & Computer Engineering',
+    fileName: 'Jhosua_Carl_N_Camacho_CV.pdf',
+    url: '/documents/Jhosua_Carl_N_Camacho_CV.pdf',
   },
 };
 
 const vaExperienceIds = ['school-publications', 'xaviery-computer'];
-const engineeringExperienceIds = ['ligaya-tech', 'xaviery-computer'];
+const engineeringExperienceIds = [
+  'guagua-municipality-it-support',
+  'xaviery-computer',
+  'independent-computer-hardware-technician',
+];
+
+const engineeringExperienceDescriptions: Record<string, string> = {
+  'guagua-municipality-it-support':
+    'Maintained office computers, laptops, and servers; resolved employee hardware and software issues; supported servers for government-affiliated websites; and handled office records and administrative tasks.',
+  'xaviery-computer':
+    'Assisted with hardware diagnostics, software troubleshooting, and basic network setup; supported walk-in customers; and performed routine maintenance on desktop computers and laptops.',
+  'independent-computer-hardware-technician':
+    'Built, upgraded, and repaired desktop PCs; diagnosed desktop and laptop issues; repaired and maintained game consoles; and installed operating systems, components, and essential software.',
+};
 
 const vaProjects = [
   {
@@ -71,9 +84,9 @@ const engineeringProjects = [
     description: 'Integrated MQ-2 sensing, Arduino control, alarms, LCD telemetry, and relay-driven solenoid shutoff with a manual reset.',
   },
   {
-    id: 'lts-systems',
-    label: 'Web & Systems Development',
-    description: 'Contributed to client-focused web systems, management portals, database solutions, and technical deployments.',
+    id: 'automated-trash-segregator',
+    label: 'Automation & Embedded Systems',
+    description: 'Built an automated waste sorting prototype combining inductive, capacitive, and ultrasonic sensors with linear positioning and servo actuation.',
   },
 ];
 
@@ -94,16 +107,16 @@ const vaSkills = [
 
 const engineeringSkills = [
   {
-    category: 'Embedded & Hardware',
-    skills: 'Arduino, Raspberry Pi, C/C++, sensor interfacing, PWM control, circuit prototyping, PCB design, hardware diagnostics',
+    category: 'IT Support & Troubleshooting',
+    skills: 'Hardware and Software Troubleshooting, Windows 10/11 Installation and Configuration, OS Installation, BIOS/UEFI Configuration, PC Assembly and Upgrades, Laptop Repair and Maintenance, Peripheral Troubleshooting, Game Console Repair, System Maintenance, End-User Support',
   },
   {
-    category: 'Software & Computer Vision',
-    skills: 'Python, OpenCV, TensorFlow/Keras, JavaScript/TypeScript, PHP, HTML/CSS, Flask, REST APIs',
+    category: 'Networking & Infrastructure',
+    skills: 'Basic Network Troubleshooting, TCP/IP Fundamentals, LAN and Wi-Fi Troubleshooting, IP Configuration, Network Connectivity Diagnostics, Basic Network Setup, Server Maintenance and Troubleshooting, Government Website Server Maintenance',
   },
   {
-    category: 'Systems & Tools',
-    skills: 'MySQL/MariaDB, SQLite, Linux, Git, system integration, troubleshooting, technical documentation',
+    category: 'Software & Operations',
+    skills: 'Microsoft Office (Word, Excel, PowerPoint), Google Workspace, Document Encoding, Data Entry, Digital Records Management, Python, Java, JavaScript, HTML, CSS, Bootstrap, Flutter',
   },
 ];
 
@@ -122,7 +135,7 @@ function ResumeSection({ type }: { type: ResumeType }) {
         <h3 className="resume-heading">Professional Summary</h3>
         <p className="text-sm leading-relaxed text-[var(--text-body)]">
           {isEngineering
-            ? 'Computer Engineering graduate with hands-on experience in embedded systems, hardware-software integration, robotics, computer vision, and web application development. Contributed to client systems at Ligaya Technology Solutions and completed a computer systems support internship. Interested in practical engineering work that connects reliable hardware, software, and user needs.'
+            ? 'Computer Engineering graduate with hands-on experience in PC and laptop assembly, hardware and software troubleshooting, system maintenance, and technical support. Experienced in diagnosing and repairing computer systems, assisting end-users, maintaining office computers and servers, and supporting government-affiliated websites. Also experienced in building and repairing desktop PCs, laptops, and gaming consoles, as well as creating and developing websites using HTML, CSS, JavaScript, and Bootstrap. Possesses practical troubleshooting skills, programming knowledge, and adaptability, with the ability to contribute to IT support, infrastructure deployment, system maintenance, and website development.'
             : 'Graphic designer with three years of school publication layout experience, creating newspaper pages and collaborative desktop-publishing layouts. Skilled in Adobe InDesign, Photoshop, Canva, typography, and visual hierarchy. Builds on this design foundation with social-content samples and Ember Academy Remote Ready training in guest messaging and customer email support. Brings additional hands-on experience assisting customers with computer troubleshooting.'}
         </p>
       </section>
@@ -153,44 +166,44 @@ function ResumeSection({ type }: { type: ResumeType }) {
                 </span>
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-body)]">
-                {experience.id === 'school-publications'
-                  ? 'Designed school newspaper pages and publication spreads, collaborating with writers, photographers, and advisers. Served three years as layout editor and contributed to collaborative desktop-publishing work that reached regional-qualifier level.'
-                  : experience.id === 'xaviery-computer'
-                    ? 'Supported walk-in customers with computer troubleshooting, hardware diagnostics, software setup, and basic network configuration during a computer engineering internship.'
-                    : 'Developed and integrated client-focused web applications, management portals, and database systems. Contributed to hardware-software projects, troubleshooting, and deployment preparation.'}
+                {isEngineering
+                  ? engineeringExperienceDescriptions[experience.id]
+                  : experience.id === 'school-publications'
+                    ? 'Designed school newspaper pages and publication spreads, collaborating with writers, photographers, and advisers. Served three years as layout editor and contributed to collaborative desktop-publishing work that reached regional-qualifier level.'
+                    : 'Supported walk-in customers with computer troubleshooting, hardware diagnostics, software setup, and basic network configuration during a computer engineering internship.'}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="resume-section">
-        <h3 className="resume-heading">
-          {isEngineering ? 'Selected Engineering Projects' : 'Selected Portfolio & Training'}
-        </h3>
-        <div className="space-y-3">
-          {projects.map((item) => {
-            const project = projectsData.find((entry) => entry.id === item.id);
-            if (!project) return null;
+      {!isEngineering && (
+        <section className="resume-section">
+          <h3 className="resume-heading">Selected Portfolio & Training</h3>
+          <div className="space-y-3">
+            {projects.map((item) => {
+              const project = projectsData.find((entry) => entry.id === item.id);
+              if (!project) return null;
 
-            return (
-              <div key={project.id} className="resume-item">
-                <h4 className="text-sm font-bold">
-                  <Link href={`/projects/${project.slug}`} className="resume-project-link">
-                    {project.title}
-                  </Link>
-                  <span className="ml-2 text-xs font-medium text-[var(--text-muted)]">
-                    {item.label}
-                  </span>
-                </h4>
-                <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-body)]">
-                  {item.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              return (
+                <div key={project.id} className="resume-item">
+                  <h4 className="text-sm font-bold">
+                    <Link href={`/projects/${project.slug}`} className="resume-project-link">
+                      {project.title}
+                    </Link>
+                    <span className="ml-2 text-xs font-medium text-[var(--text-muted)]">
+                      {item.label}
+                    </span>
+                  </h4>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-body)]">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="resume-section">
         <h3 className="resume-heading">Education</h3>
@@ -203,12 +216,9 @@ function ResumeSection({ type }: { type: ResumeType }) {
               </span>
             </div>
             <p className="mt-0.5 text-xs text-[var(--text-body)]">{education.institution}</p>
-            <p className="mt-1 text-xs text-[var(--text-body)]">
-              Four-time Director’s Lister
-            </p>
-            {isEngineering && education.thesisTitle && (
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-body)]">
-                <strong>Thesis:</strong> {education.thesisTitle}
+            {!isEngineering && (
+              <p className="mt-1 text-xs text-[var(--text-body)]">
+                Four-time Director’s Lister
               </p>
             )}
           </div>
@@ -217,10 +227,16 @@ function ResumeSection({ type }: { type: ResumeType }) {
 
       {isEngineering && awardData[0] && (
         <section className="resume-section">
-          <h3 className="resume-heading">Award</h3>
-          <p className="text-sm leading-relaxed text-[var(--text-body)]">
-            <strong>{awardData[0].title}</strong>, {awardData[0].event} ({awardData[0].year})
-          </p>
+          <h3 className="resume-heading">Achievements & Recognition</h3>
+          <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--text-body)]">
+            <li>Director’s Lister – Computer Engineering Department (Multiple Semesters)</li>
+            <li>
+              <strong>{awardData[0].position}</strong> – {awardData[0].event} ({awardData[0].year}) –{' '}
+              {awardData[0].projectTitle}.
+            </li>
+            <li>Regional Qualifier – Collaborative Desktop Publishing – School Layout Editor.</li>
+            <li>School Publication Layout Editor (2017–2020) – Contributed to school newspaper design and layout.</li>
+          </ul>
         </section>
       )}
     </>
@@ -228,13 +244,13 @@ function ResumeSection({ type }: { type: ResumeType }) {
 }
 
 export default function ResumePage() {
-  const [activeResume, setActiveResume] = useState<ResumeType>('va');
+  const [activeResume, setActiveResume] = useState<ResumeType>('engineering');
   const resume = resumeOptions[activeResume];
   const headline = activeResume === 'engineering'
-    ? 'COMPUTER ENGINEERING | EMBEDDED SYSTEMS | SOFTWARE & SYSTEMS'
+    ? 'IT SUPPORT | TECHNICAL SUPPORT | SYSTEM MAINTENANCE'
     : 'GRAPHIC DESIGN | SOCIAL MEDIA CONTENT | EDITORIAL LAYOUT';
   const supportingLine = activeResume === 'engineering'
-    ? 'Hardware-software integration, robotics, computer vision, and web systems'
+    ? 'Hardware and software troubleshooting, networking, and website maintenance'
     : 'Remote-ready support training in property management and customer email support';
 
   const handlePrint = () => window.print();
@@ -291,7 +307,7 @@ export default function ResumePage() {
               <span className="mt-0.5 block text-xs">
                 {type === 'va'
                   ? 'Graphic design, social content, property management & customer support'
-                  : 'Embedded systems, software development, robotics & technical support'}
+                  : 'IT support, troubleshooting, networking & computer repair'}
               </span>
             </button>
           ))}
@@ -335,6 +351,10 @@ export default function ResumePage() {
                 {' · '}
                 <a href={personalInfo.github} target="_blank" rel="noreferrer">
                   GitHub
+                </a>
+                {' · '}
+                <a href="https://portfolio-website-jc-camacho-19.vercel.app" target="_blank" rel="noreferrer">
+                  Portfolio
                 </a>
               </p>
             </address>
